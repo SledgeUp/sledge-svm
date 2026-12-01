@@ -1,0 +1,3752 @@
+{
+ "schemaVersion": "a-c0-economics-0.1",
+ "generatedBy": "docs/consumer/engineer-a/c0/economics/c0_reference.py",
+ "provenance": "Independent exact reference (Python Fraction). Sandbox credits only; no provider data or real funds.",
+ "asset": {
+  "assetId": "sandbox-credit",
+  "kind": "credits",
+  "scale": 6,
+  "railId": "sandbox-ledger",
+  "environment": "sandbox"
+ },
+ "rounding": "floor every payout/refund/split; remainder to rounding:<asset>; remainder < recipients in that split",
+ "defaults": {
+  "pool": {
+   "feeBps": 0,
+   "feeBasis": "losing_side",
+   "creatorShareBps": 0,
+   "minParticipantsPerSide": 1,
+   "minEntryStake": "1000000",
+   "maxEntryStake": "100000000"
+  },
+  "contest": {
+   "feeBps": 0,
+   "feeBasis": "entry_fees",
+   "creatorShareBps": 0,
+   "minEntries": 2,
+   "prizeBandsBps": [
+    10000
+   ],
+   "minQuestions": 2,
+   "maxQuestions": 8
+  },
+  "sandboxGrant": {
+   "amount": "1000000000",
+   "once": "per (userId, epoch, assetId)"
+  }
+ },
+ "pools": [
+  {
+   "id": "P01-yes-wins-60-40",
+   "description": "B's Pavilion example: 48 Yes + 40 No, Maya adds 12 Yes; Yes wins. Maya 12 -> 20 gross, +8 net.",
+   "terms": {
+    "feeBps": 0,
+    "feeBasis": "losing_side",
+    "creatorShareBps": 0,
+    "minParticipantsPerSide": 1,
+    "minEntryStake": "1000000",
+    "maxEntryStake": "100000000"
+   },
+   "entries": [
+    {
+     "entryId": "e1",
+     "ownerId": "arjun",
+     "side": "yes",
+     "stake": "30000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e2",
+     "ownerId": "priya",
+     "side": "no",
+     "stake": "25000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e3",
+     "ownerId": "rohan",
+     "side": "yes",
+     "stake": "18000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e4",
+     "ownerId": "sam",
+     "side": "no",
+     "stake": "15000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e5",
+     "ownerId": "maya",
+     "side": "yes",
+     "stake": "12000000",
+     "status": "confirmed"
+    }
+   ],
+   "outcome": "yes",
+   "expected": {
+    "status": "settled",
+    "reason": null,
+    "outcome": "yes",
+    "totals": {
+     "yes": "60000000",
+     "no": "40000000"
+    },
+    "pot": "100000000",
+    "fee": "0",
+    "creatorFee": "0",
+    "platformFee": "0",
+    "rounding": "0",
+    "positions": [
+     {
+      "ownerId": "arjun",
+      "side": "yes",
+      "entryIds": [
+       "e1"
+      ],
+      "stake": "30000000",
+      "gross": "50000000",
+      "net": "20000000",
+      "result": "won"
+     },
+     {
+      "ownerId": "priya",
+      "side": "no",
+      "entryIds": [
+       "e2"
+      ],
+      "stake": "25000000",
+      "gross": "0",
+      "net": "-25000000",
+      "result": "lost"
+     },
+     {
+      "ownerId": "rohan",
+      "side": "yes",
+      "entryIds": [
+       "e3"
+      ],
+      "stake": "18000000",
+      "gross": "30000000",
+      "net": "12000000",
+      "result": "won"
+     },
+     {
+      "ownerId": "sam",
+      "side": "no",
+      "entryIds": [
+       "e4"
+      ],
+      "stake": "15000000",
+      "gross": "0",
+      "net": "-15000000",
+      "result": "lost"
+     },
+     {
+      "ownerId": "maya",
+      "side": "yes",
+      "entryIds": [
+       "e5"
+      ],
+      "stake": "12000000",
+      "gross": "20000000",
+      "net": "8000000",
+      "result": "won"
+     }
+    ],
+    "excludedEntryIds": []
+   }
+  },
+  {
+   "id": "P02-no-wins-60-40",
+   "description": "Same pool, No wins: 40 No share the 60 Yes stakes pro rata (62.5 and 37.5 gross).",
+   "terms": {
+    "feeBps": 0,
+    "feeBasis": "losing_side",
+    "creatorShareBps": 0,
+    "minParticipantsPerSide": 1,
+    "minEntryStake": "1000000",
+    "maxEntryStake": "100000000"
+   },
+   "entries": [
+    {
+     "entryId": "e1",
+     "ownerId": "arjun",
+     "side": "yes",
+     "stake": "30000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e2",
+     "ownerId": "priya",
+     "side": "no",
+     "stake": "25000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e3",
+     "ownerId": "rohan",
+     "side": "yes",
+     "stake": "18000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e4",
+     "ownerId": "sam",
+     "side": "no",
+     "stake": "15000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e5",
+     "ownerId": "maya",
+     "side": "yes",
+     "stake": "12000000",
+     "status": "confirmed"
+    }
+   ],
+   "outcome": "no",
+   "expected": {
+    "status": "settled",
+    "reason": null,
+    "outcome": "no",
+    "totals": {
+     "yes": "60000000",
+     "no": "40000000"
+    },
+    "pot": "100000000",
+    "fee": "0",
+    "creatorFee": "0",
+    "platformFee": "0",
+    "rounding": "0",
+    "positions": [
+     {
+      "ownerId": "arjun",
+      "side": "yes",
+      "entryIds": [
+       "e1"
+      ],
+      "stake": "30000000",
+      "gross": "0",
+      "net": "-30000000",
+      "result": "lost"
+     },
+     {
+      "ownerId": "priya",
+      "side": "no",
+      "entryIds": [
+       "e2"
+      ],
+      "stake": "25000000",
+      "gross": "62500000",
+      "net": "37500000",
+      "result": "won"
+     },
+     {
+      "ownerId": "rohan",
+      "side": "yes",
+      "entryIds": [
+       "e3"
+      ],
+      "stake": "18000000",
+      "gross": "0",
+      "net": "-18000000",
+      "result": "lost"
+     },
+     {
+      "ownerId": "sam",
+      "side": "no",
+      "entryIds": [
+       "e4"
+      ],
+      "stake": "15000000",
+      "gross": "37500000",
+      "net": "22500000",
+      "result": "won"
+     },
+     {
+      "ownerId": "maya",
+      "side": "yes",
+      "entryIds": [
+       "e5"
+      ],
+      "stake": "12000000",
+      "gross": "0",
+      "net": "-12000000",
+      "result": "lost"
+     }
+    ],
+    "excludedEntryIds": []
+   }
+  },
+  {
+   "id": "P03-void",
+   "description": "Same pool, event void: every confirmed stake refunded in full, no fee.",
+   "terms": {
+    "feeBps": 0,
+    "feeBasis": "losing_side",
+    "creatorShareBps": 0,
+    "minParticipantsPerSide": 1,
+    "minEntryStake": "1000000",
+    "maxEntryStake": "100000000"
+   },
+   "entries": [
+    {
+     "entryId": "e1",
+     "ownerId": "arjun",
+     "side": "yes",
+     "stake": "30000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e2",
+     "ownerId": "priya",
+     "side": "no",
+     "stake": "25000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e3",
+     "ownerId": "rohan",
+     "side": "yes",
+     "stake": "18000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e4",
+     "ownerId": "sam",
+     "side": "no",
+     "stake": "15000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e5",
+     "ownerId": "maya",
+     "side": "yes",
+     "stake": "12000000",
+     "status": "confirmed"
+    }
+   ],
+   "outcome": "void",
+   "expected": {
+    "status": "refunded",
+    "reason": "void",
+    "outcome": "void",
+    "totals": {
+     "yes": "60000000",
+     "no": "40000000"
+    },
+    "pot": "100000000",
+    "fee": "0",
+    "creatorFee": "0",
+    "platformFee": "0",
+    "rounding": "0",
+    "positions": [
+     {
+      "ownerId": "arjun",
+      "side": "yes",
+      "entryIds": [
+       "e1"
+      ],
+      "stake": "30000000",
+      "gross": "30000000",
+      "net": "0",
+      "result": "refunded"
+     },
+     {
+      "ownerId": "priya",
+      "side": "no",
+      "entryIds": [
+       "e2"
+      ],
+      "stake": "25000000",
+      "gross": "25000000",
+      "net": "0",
+      "result": "refunded"
+     },
+     {
+      "ownerId": "rohan",
+      "side": "yes",
+      "entryIds": [
+       "e3"
+      ],
+      "stake": "18000000",
+      "gross": "18000000",
+      "net": "0",
+      "result": "refunded"
+     },
+     {
+      "ownerId": "sam",
+      "side": "no",
+      "entryIds": [
+       "e4"
+      ],
+      "stake": "15000000",
+      "gross": "15000000",
+      "net": "0",
+      "result": "refunded"
+     },
+     {
+      "ownerId": "maya",
+      "side": "yes",
+      "entryIds": [
+       "e5"
+      ],
+      "stake": "12000000",
+      "gross": "12000000",
+      "net": "0",
+      "result": "refunded"
+     }
+    ],
+    "excludedEntryIds": []
+   }
+  },
+  {
+   "id": "P04-fee-200bps-creator-half",
+   "description": "2% fee on the losing side only, half to the creator: winners still receive more than stake.",
+   "terms": {
+    "feeBps": 200,
+    "feeBasis": "losing_side",
+    "creatorShareBps": 5000,
+    "minParticipantsPerSide": 1,
+    "minEntryStake": "1000000",
+    "maxEntryStake": "100000000"
+   },
+   "entries": [
+    {
+     "entryId": "e1",
+     "ownerId": "arjun",
+     "side": "yes",
+     "stake": "30000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e2",
+     "ownerId": "priya",
+     "side": "no",
+     "stake": "25000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e3",
+     "ownerId": "rohan",
+     "side": "yes",
+     "stake": "18000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e4",
+     "ownerId": "sam",
+     "side": "no",
+     "stake": "15000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e5",
+     "ownerId": "maya",
+     "side": "yes",
+     "stake": "12000000",
+     "status": "confirmed"
+    }
+   ],
+   "outcome": "yes",
+   "expected": {
+    "status": "settled",
+    "reason": null,
+    "outcome": "yes",
+    "totals": {
+     "yes": "60000000",
+     "no": "40000000"
+    },
+    "pot": "100000000",
+    "fee": "800000",
+    "creatorFee": "400000",
+    "platformFee": "400000",
+    "rounding": "0",
+    "positions": [
+     {
+      "ownerId": "arjun",
+      "side": "yes",
+      "entryIds": [
+       "e1"
+      ],
+      "stake": "30000000",
+      "gross": "49600000",
+      "net": "19600000",
+      "result": "won"
+     },
+     {
+      "ownerId": "priya",
+      "side": "no",
+      "entryIds": [
+       "e2"
+      ],
+      "stake": "25000000",
+      "gross": "0",
+      "net": "-25000000",
+      "result": "lost"
+     },
+     {
+      "ownerId": "rohan",
+      "side": "yes",
+      "entryIds": [
+       "e3"
+      ],
+      "stake": "18000000",
+      "gross": "29760000",
+      "net": "11760000",
+      "result": "won"
+     },
+     {
+      "ownerId": "sam",
+      "side": "no",
+      "entryIds": [
+       "e4"
+      ],
+      "stake": "15000000",
+      "gross": "0",
+      "net": "-15000000",
+      "result": "lost"
+     },
+     {
+      "ownerId": "maya",
+      "side": "yes",
+      "entryIds": [
+       "e5"
+      ],
+      "stake": "12000000",
+      "gross": "19840000",
+      "net": "7840000",
+      "result": "won"
+     }
+    ],
+    "excludedEntryIds": []
+   }
+  },
+  {
+   "id": "P05-one-sided",
+   "description": "Only Yes entries at close: refunded regardless of outcome.",
+   "terms": {
+    "feeBps": 0,
+    "feeBasis": "losing_side",
+    "creatorShareBps": 0,
+    "minParticipantsPerSide": 1,
+    "minEntryStake": "1000000",
+    "maxEntryStake": "100000000"
+   },
+   "entries": [
+    {
+     "entryId": "e1",
+     "ownerId": "arjun",
+     "side": "yes",
+     "stake": "30000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e2",
+     "ownerId": "maya",
+     "side": "yes",
+     "stake": "12000000",
+     "status": "confirmed"
+    }
+   ],
+   "outcome": "yes",
+   "expected": {
+    "status": "refunded",
+    "reason": "one_sided",
+    "outcome": "yes",
+    "totals": {
+     "yes": "42000000",
+     "no": "0"
+    },
+    "pot": "42000000",
+    "fee": "0",
+    "creatorFee": "0",
+    "platformFee": "0",
+    "rounding": "0",
+    "positions": [
+     {
+      "ownerId": "arjun",
+      "side": "yes",
+      "entryIds": [
+       "e1"
+      ],
+      "stake": "30000000",
+      "gross": "30000000",
+      "net": "0",
+      "result": "refunded"
+     },
+     {
+      "ownerId": "maya",
+      "side": "yes",
+      "entryIds": [
+       "e2"
+      ],
+      "stake": "12000000",
+      "gross": "12000000",
+      "net": "0",
+      "result": "refunded"
+     }
+    ],
+    "excludedEntryIds": []
+   }
+  },
+  {
+   "id": "P06-minimum-not-met",
+   "description": "Terms require 2 participants per side; No has 1: refunded.",
+   "terms": {
+    "feeBps": 0,
+    "feeBasis": "losing_side",
+    "creatorShareBps": 0,
+    "minParticipantsPerSide": 2,
+    "minEntryStake": "1000000",
+    "maxEntryStake": "100000000"
+   },
+   "entries": [
+    {
+     "entryId": "e1",
+     "ownerId": "arjun",
+     "side": "yes",
+     "stake": "30000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e2",
+     "ownerId": "priya",
+     "side": "no",
+     "stake": "25000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e3",
+     "ownerId": "rohan",
+     "side": "yes",
+     "stake": "18000000",
+     "status": "confirmed"
+    }
+   ],
+   "outcome": "yes",
+   "expected": {
+    "status": "refunded",
+    "reason": "minimum_not_met",
+    "outcome": "yes",
+    "totals": {
+     "yes": "48000000",
+     "no": "25000000"
+    },
+    "pot": "73000000",
+    "fee": "0",
+    "creatorFee": "0",
+    "platformFee": "0",
+    "rounding": "0",
+    "positions": [
+     {
+      "ownerId": "arjun",
+      "side": "yes",
+      "entryIds": [
+       "e1"
+      ],
+      "stake": "30000000",
+      "gross": "30000000",
+      "net": "0",
+      "result": "refunded"
+     },
+     {
+      "ownerId": "priya",
+      "side": "no",
+      "entryIds": [
+       "e2"
+      ],
+      "stake": "25000000",
+      "gross": "25000000",
+      "net": "0",
+      "result": "refunded"
+     },
+     {
+      "ownerId": "rohan",
+      "side": "yes",
+      "entryIds": [
+       "e3"
+      ],
+      "stake": "18000000",
+      "gross": "18000000",
+      "net": "0",
+      "result": "refunded"
+     }
+    ],
+    "excludedEntryIds": []
+   }
+  },
+  {
+   "id": "P07-rounding",
+   "description": "Stakes 7/11/13 split a 100 losing side: floor each, 2 micro-credits to the rounding account.",
+   "terms": {
+    "feeBps": 0,
+    "feeBasis": "losing_side",
+    "creatorShareBps": 0,
+    "minParticipantsPerSide": 1,
+    "minEntryStake": "1000000",
+    "maxEntryStake": "100000000"
+   },
+   "entries": [
+    {
+     "entryId": "e1",
+     "ownerId": "a",
+     "side": "yes",
+     "stake": "7000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e2",
+     "ownerId": "b",
+     "side": "yes",
+     "stake": "11000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e3",
+     "ownerId": "c",
+     "side": "yes",
+     "stake": "13000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e4",
+     "ownerId": "d",
+     "side": "no",
+     "stake": "100000000",
+     "status": "confirmed"
+    }
+   ],
+   "outcome": "yes",
+   "expected": {
+    "status": "settled",
+    "reason": null,
+    "outcome": "yes",
+    "totals": {
+     "yes": "31000000",
+     "no": "100000000"
+    },
+    "pot": "131000000",
+    "fee": "0",
+    "creatorFee": "0",
+    "platformFee": "0",
+    "rounding": "2",
+    "positions": [
+     {
+      "ownerId": "a",
+      "side": "yes",
+      "entryIds": [
+       "e1"
+      ],
+      "stake": "7000000",
+      "gross": "29580645",
+      "net": "22580645",
+      "result": "won"
+     },
+     {
+      "ownerId": "b",
+      "side": "yes",
+      "entryIds": [
+       "e2"
+      ],
+      "stake": "11000000",
+      "gross": "46483870",
+      "net": "35483870",
+      "result": "won"
+     },
+     {
+      "ownerId": "c",
+      "side": "yes",
+      "entryIds": [
+       "e3"
+      ],
+      "stake": "13000000",
+      "gross": "54935483",
+      "net": "41935483",
+      "result": "won"
+     },
+     {
+      "ownerId": "d",
+      "side": "no",
+      "entryIds": [
+       "e4"
+      ],
+      "stake": "100000000",
+      "gross": "0",
+      "net": "-100000000",
+      "result": "lost"
+     }
+    ],
+    "excludedEntryIds": []
+   }
+  },
+  {
+   "id": "P08-multiple-entries-one-owner",
+   "description": "Maya enters 5 then 7 on Yes: settled as one 12 position (same result as P01).",
+   "terms": {
+    "feeBps": 0,
+    "feeBasis": "losing_side",
+    "creatorShareBps": 0,
+    "minParticipantsPerSide": 1,
+    "minEntryStake": "1000000",
+    "maxEntryStake": "100000000"
+   },
+   "entries": [
+    {
+     "entryId": "e1",
+     "ownerId": "arjun",
+     "side": "yes",
+     "stake": "30000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e2",
+     "ownerId": "priya",
+     "side": "no",
+     "stake": "25000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e3",
+     "ownerId": "rohan",
+     "side": "yes",
+     "stake": "18000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e4",
+     "ownerId": "sam",
+     "side": "no",
+     "stake": "15000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e5",
+     "ownerId": "maya",
+     "side": "yes",
+     "stake": "5000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e6",
+     "ownerId": "maya",
+     "side": "yes",
+     "stake": "7000000",
+     "status": "confirmed"
+    }
+   ],
+   "outcome": "yes",
+   "expected": {
+    "status": "settled",
+    "reason": null,
+    "outcome": "yes",
+    "totals": {
+     "yes": "60000000",
+     "no": "40000000"
+    },
+    "pot": "100000000",
+    "fee": "0",
+    "creatorFee": "0",
+    "platformFee": "0",
+    "rounding": "0",
+    "positions": [
+     {
+      "ownerId": "arjun",
+      "side": "yes",
+      "entryIds": [
+       "e1"
+      ],
+      "stake": "30000000",
+      "gross": "50000000",
+      "net": "20000000",
+      "result": "won"
+     },
+     {
+      "ownerId": "priya",
+      "side": "no",
+      "entryIds": [
+       "e2"
+      ],
+      "stake": "25000000",
+      "gross": "0",
+      "net": "-25000000",
+      "result": "lost"
+     },
+     {
+      "ownerId": "rohan",
+      "side": "yes",
+      "entryIds": [
+       "e3"
+      ],
+      "stake": "18000000",
+      "gross": "30000000",
+      "net": "12000000",
+      "result": "won"
+     },
+     {
+      "ownerId": "sam",
+      "side": "no",
+      "entryIds": [
+       "e4"
+      ],
+      "stake": "15000000",
+      "gross": "0",
+      "net": "-15000000",
+      "result": "lost"
+     },
+     {
+      "ownerId": "maya",
+      "side": "yes",
+      "entryIds": [
+       "e5",
+       "e6"
+      ],
+      "stake": "12000000",
+      "gross": "20000000",
+      "net": "8000000",
+      "result": "won"
+     }
+    ],
+    "excludedEntryIds": []
+   }
+  },
+  {
+   "id": "P09-heavy-favourite-fee",
+   "description": "99 Yes vs 1 No with a 5% fee: fee taken from the 1 losing credit only; winners never get back less than stake.",
+   "terms": {
+    "feeBps": 500,
+    "feeBasis": "losing_side",
+    "creatorShareBps": 0,
+    "minParticipantsPerSide": 1,
+    "minEntryStake": "1000000",
+    "maxEntryStake": "100000000"
+   },
+   "entries": [
+    {
+     "entryId": "e1",
+     "ownerId": "a",
+     "side": "yes",
+     "stake": "33000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e2",
+     "ownerId": "b",
+     "side": "yes",
+     "stake": "33000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e3",
+     "ownerId": "c",
+     "side": "yes",
+     "stake": "33000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e4",
+     "ownerId": "d",
+     "side": "no",
+     "stake": "1000000",
+     "status": "confirmed"
+    }
+   ],
+   "outcome": "yes",
+   "expected": {
+    "status": "settled",
+    "reason": null,
+    "outcome": "yes",
+    "totals": {
+     "yes": "99000000",
+     "no": "1000000"
+    },
+    "pot": "100000000",
+    "fee": "50000",
+    "creatorFee": "0",
+    "platformFee": "50000",
+    "rounding": "2",
+    "positions": [
+     {
+      "ownerId": "a",
+      "side": "yes",
+      "entryIds": [
+       "e1"
+      ],
+      "stake": "33000000",
+      "gross": "33316666",
+      "net": "316666",
+      "result": "won"
+     },
+     {
+      "ownerId": "b",
+      "side": "yes",
+      "entryIds": [
+       "e2"
+      ],
+      "stake": "33000000",
+      "gross": "33316666",
+      "net": "316666",
+      "result": "won"
+     },
+     {
+      "ownerId": "c",
+      "side": "yes",
+      "entryIds": [
+       "e3"
+      ],
+      "stake": "33000000",
+      "gross": "33316666",
+      "net": "316666",
+      "result": "won"
+     },
+     {
+      "ownerId": "d",
+      "side": "no",
+      "entryIds": [
+       "e4"
+      ],
+      "stake": "1000000",
+      "gross": "0",
+      "net": "-1000000",
+      "result": "lost"
+     }
+    ],
+    "excludedEntryIds": []
+   }
+  },
+  {
+   "id": "P10-unconfirmed-excluded",
+   "description": "A pending (unconfirmed) No entry at close is excluded and never counts.",
+   "terms": {
+    "feeBps": 0,
+    "feeBasis": "losing_side",
+    "creatorShareBps": 0,
+    "minParticipantsPerSide": 1,
+    "minEntryStake": "1000000",
+    "maxEntryStake": "100000000"
+   },
+   "entries": [
+    {
+     "entryId": "e1",
+     "ownerId": "arjun",
+     "side": "yes",
+     "stake": "30000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e2",
+     "ownerId": "priya",
+     "side": "no",
+     "stake": "25000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e3",
+     "ownerId": "rohan",
+     "side": "yes",
+     "stake": "18000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e4",
+     "ownerId": "sam",
+     "side": "no",
+     "stake": "15000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e5",
+     "ownerId": "maya",
+     "side": "yes",
+     "stake": "12000000",
+     "status": "confirmed"
+    },
+    {
+     "entryId": "e6",
+     "ownerId": "kiran",
+     "side": "no",
+     "stake": "10000000",
+     "status": "pending"
+    }
+   ],
+   "outcome": "yes",
+   "expected": {
+    "status": "settled",
+    "reason": null,
+    "outcome": "yes",
+    "totals": {
+     "yes": "60000000",
+     "no": "40000000"
+    },
+    "pot": "100000000",
+    "fee": "0",
+    "creatorFee": "0",
+    "platformFee": "0",
+    "rounding": "0",
+    "positions": [
+     {
+      "ownerId": "arjun",
+      "side": "yes",
+      "entryIds": [
+       "e1"
+      ],
+      "stake": "30000000",
+      "gross": "50000000",
+      "net": "20000000",
+      "result": "won"
+     },
+     {
+      "ownerId": "priya",
+      "side": "no",
+      "entryIds": [
+       "e2"
+      ],
+      "stake": "25000000",
+      "gross": "0",
+      "net": "-25000000",
+      "result": "lost"
+     },
+     {
+      "ownerId": "rohan",
+      "side": "yes",
+      "entryIds": [
+       "e3"
+      ],
+      "stake": "18000000",
+      "gross": "30000000",
+      "net": "12000000",
+      "result": "won"
+     },
+     {
+      "ownerId": "sam",
+      "side": "no",
+      "entryIds": [
+       "e4"
+      ],
+      "stake": "15000000",
+      "gross": "0",
+      "net": "-15000000",
+      "result": "lost"
+     },
+     {
+      "ownerId": "maya",
+      "side": "yes",
+      "entryIds": [
+       "e5"
+      ],
+      "stake": "12000000",
+      "gross": "20000000",
+      "net": "8000000",
+      "result": "won"
+     }
+    ],
+    "excludedEntryIds": [
+     "e6"
+    ]
+   }
+  }
+ ],
+ "poolEstimates": [
+  {
+   "id": "E01-yes-12-on-48-40",
+   "description": "Before Maya enters: 12 on Yes -> estimate 20 gross, +8 net, max loss 12.",
+   "terms": {
+    "feeBps": 0,
+    "feeBasis": "losing_side",
+    "creatorShareBps": 0,
+    "minParticipantsPerSide": 1,
+    "minEntryStake": "1000000",
+    "maxEntryStake": "100000000"
+   },
+   "side": "yes",
+   "expected": {
+    "kind": "estimate",
+    "stake": "12000000",
+    "estimatedGross": "20000000",
+    "estimatedNet": "8000000",
+    "maximumLoss": "12000000",
+    "asOfTotals": {
+     "yes": "48000000",
+     "no": "40000000"
+    },
+    "estimatedFee": "0"
+   }
+  },
+  {
+   "id": "E02-no-12-on-48-40",
+   "description": "12 on No on the same pot -> 23.076923 gross (B's practice shows 23 / +11).",
+   "terms": {
+    "feeBps": 0,
+    "feeBasis": "losing_side",
+    "creatorShareBps": 0,
+    "minParticipantsPerSide": 1,
+    "minEntryStake": "1000000",
+    "maxEntryStake": "100000000"
+   },
+   "side": "no",
+   "expected": {
+    "kind": "estimate",
+    "stake": "12000000",
+    "estimatedGross": "23076923",
+    "estimatedNet": "11076923",
+    "maximumLoss": "12000000",
+    "asOfTotals": {
+     "yes": "48000000",
+     "no": "40000000"
+    },
+    "estimatedFee": "0"
+   }
+  },
+  {
+   "id": "E03-one-sided-state",
+   "description": "No opposite stake yet: estimate equals the stake and is labelled refund-if-unchanged.",
+   "terms": {
+    "feeBps": 0,
+    "feeBasis": "losing_side",
+    "creatorShareBps": 0,
+    "minParticipantsPerSide": 1,
+    "minEntryStake": "1000000",
+    "maxEntryStake": "100000000"
+   },
+   "side": "yes",
+   "expected": {
+    "kind": "refund_if_unchanged",
+    "stake": "12000000",
+    "estimatedGross": "12000000",
+    "estimatedNet": "0",
+    "maximumLoss": "12000000",
+    "asOfTotals": {
+     "yes": "48000000",
+     "no": "0"
+    },
+    "estimatedFee": "0"
+   }
+  },
+  {
+   "id": "E04-fee-200bps",
+   "description": "Same as E01 with a 2% losing-side fee.",
+   "terms": {
+    "feeBps": 200,
+    "feeBasis": "losing_side",
+    "creatorShareBps": 0,
+    "minParticipantsPerSide": 1,
+    "minEntryStake": "1000000",
+    "maxEntryStake": "100000000"
+   },
+   "side": "yes",
+   "expected": {
+    "kind": "estimate",
+    "stake": "12000000",
+    "estimatedGross": "19840000",
+    "estimatedNet": "7840000",
+    "maximumLoss": "12000000",
+    "asOfTotals": {
+     "yes": "48000000",
+     "no": "40000000"
+    },
+    "estimatedFee": "800000"
+   }
+  }
+ ],
+ "contests": [
+  {
+   "id": "C01-weekend-xi-tie",
+   "description": "B's Weekend XI: four 100-credit team entries, scores 3/3/2/1. Blue and Red split 400 (200 each); Blue 60/40 -> 120/80.",
+   "terms": {
+    "feeBps": 0,
+    "feeBasis": "entry_fees",
+    "creatorShareBps": 0,
+    "minEntries": 2,
+    "prizeBandsBps": [
+     10000
+    ],
+    "minQuestions": 2,
+    "maxQuestions": 8
+   },
+   "sponsor": "0",
+   "results": [
+    "yes",
+    "yes",
+    "no"
+   ],
+   "entries": [
+    {
+     "entryId": "blue",
+     "label": "Blue XI",
+     "lockSeq": 1,
+     "answers": [
+      "yes",
+      "yes",
+      "no"
+     ],
+     "roster": [
+      {
+       "userId": "maya",
+       "contribution": "60000000",
+       "weight": 60000000
+      },
+      {
+       "userId": "rohan",
+       "contribution": "40000000",
+       "weight": 40000000
+      }
+     ]
+    },
+    {
+     "entryId": "red",
+     "label": "Red XI",
+     "lockSeq": 2,
+     "answers": [
+      "yes",
+      "yes",
+      "no"
+     ],
+     "roster": [
+      {
+       "userId": "ali",
+       "contribution": "50000000",
+       "weight": 50000000
+      },
+      {
+       "userId": "ben",
+       "contribution": "50000000",
+       "weight": 50000000
+      }
+     ]
+    },
+    {
+     "entryId": "green",
+     "label": "Green XI",
+     "lockSeq": 3,
+     "answers": [
+      "yes",
+      "no",
+      "no"
+     ],
+     "roster": [
+      {
+       "userId": "gita",
+       "contribution": "100000000",
+       "weight": 100000000
+      }
+     ]
+    },
+    {
+     "entryId": "gold",
+     "label": "Gold XI",
+     "lockSeq": 4,
+     "answers": [
+      "no",
+      "no",
+      "no"
+     ],
+     "roster": [
+      {
+       "userId": "hari",
+       "contribution": "70000000",
+       "weight": 70000000
+      },
+      {
+       "userId": "ivy",
+       "contribution": "30000000",
+       "weight": 30000000
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "status": "settled",
+    "reason": null,
+    "entryPot": "400000000",
+    "sponsor": "0",
+    "sponsorReturned": "0",
+    "fee": "0",
+    "creatorFee": "0",
+    "platformFee": "0",
+    "prizePot": "400000000",
+    "rounding": "0",
+    "validQuestions": [
+     0,
+     1,
+     2
+    ],
+    "standings": [
+     {
+      "entryId": "blue",
+      "label": "Blue XI",
+      "score": 3,
+      "rank": 1,
+      "tiedWith": 1,
+      "prize": "200000000"
+     },
+     {
+      "entryId": "red",
+      "label": "Red XI",
+      "score": 3,
+      "rank": 1,
+      "tiedWith": 1,
+      "prize": "200000000"
+     },
+     {
+      "entryId": "green",
+      "label": "Green XI",
+      "score": 2,
+      "rank": 2,
+      "tiedWith": 0,
+      "prize": "0"
+     },
+     {
+      "entryId": "gold",
+      "label": "Gold XI",
+      "score": 1,
+      "rank": 3,
+      "tiedWith": 0,
+      "prize": "0"
+     }
+    ],
+    "owners": [
+     {
+      "entryId": "blue",
+      "userId": "maya",
+      "contribution": "60000000",
+      "weight": 60000000,
+      "gross": "120000000",
+      "net": "60000000",
+      "result": "won"
+     },
+     {
+      "entryId": "blue",
+      "userId": "rohan",
+      "contribution": "40000000",
+      "weight": 40000000,
+      "gross": "80000000",
+      "net": "40000000",
+      "result": "won"
+     },
+     {
+      "entryId": "red",
+      "userId": "ali",
+      "contribution": "50000000",
+      "weight": 50000000,
+      "gross": "100000000",
+      "net": "50000000",
+      "result": "won"
+     },
+     {
+      "entryId": "red",
+      "userId": "ben",
+      "contribution": "50000000",
+      "weight": 50000000,
+      "gross": "100000000",
+      "net": "50000000",
+      "result": "won"
+     },
+     {
+      "entryId": "green",
+      "userId": "gita",
+      "contribution": "100000000",
+      "weight": 100000000,
+      "gross": "0",
+      "net": "-100000000",
+      "result": "lost"
+     },
+     {
+      "entryId": "gold",
+      "userId": "hari",
+      "contribution": "70000000",
+      "weight": 70000000,
+      "gross": "0",
+      "net": "-70000000",
+      "result": "lost"
+     },
+     {
+      "entryId": "gold",
+      "userId": "ivy",
+      "contribution": "30000000",
+      "weight": 30000000,
+      "gross": "0",
+      "net": "-30000000",
+      "result": "lost"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C02-sponsored-free-entry",
+   "description": "Creator prepays 100; four free entrants; two tie on top -> 50 each. Sponsor funds carry no fee.",
+   "terms": {
+    "feeBps": 0,
+    "feeBasis": "entry_fees",
+    "creatorShareBps": 0,
+    "minEntries": 1,
+    "prizeBandsBps": [
+     10000
+    ],
+    "minQuestions": 2,
+    "maxQuestions": 8
+   },
+   "sponsor": "100000000",
+   "results": [
+    "yes",
+    "yes",
+    "no"
+   ],
+   "entries": [
+    {
+     "entryId": "s1",
+     "label": "Asha",
+     "lockSeq": 1,
+     "answers": [
+      "yes",
+      "yes",
+      "no"
+     ],
+     "roster": [
+      {
+       "userId": "asha",
+       "contribution": "0",
+       "weight": 1
+      }
+     ]
+    },
+    {
+     "entryId": "s2",
+     "label": "Bilal",
+     "lockSeq": 2,
+     "answers": [
+      "yes",
+      "yes",
+      "no"
+     ],
+     "roster": [
+      {
+       "userId": "bilal",
+       "contribution": "0",
+       "weight": 1
+      }
+     ]
+    },
+    {
+     "entryId": "s3",
+     "label": "Chen",
+     "lockSeq": 3,
+     "answers": [
+      "yes",
+      "no",
+      "no"
+     ],
+     "roster": [
+      {
+       "userId": "chen",
+       "contribution": "0",
+       "weight": 1
+      }
+     ]
+    },
+    {
+     "entryId": "s4",
+     "label": "Dev",
+     "lockSeq": 4,
+     "answers": [
+      "no",
+      "no",
+      "yes"
+     ],
+     "roster": [
+      {
+       "userId": "dev",
+       "contribution": "0",
+       "weight": 1
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "status": "settled",
+    "reason": null,
+    "entryPot": "0",
+    "sponsor": "100000000",
+    "sponsorReturned": "0",
+    "fee": "0",
+    "creatorFee": "0",
+    "platformFee": "0",
+    "prizePot": "100000000",
+    "rounding": "0",
+    "validQuestions": [
+     0,
+     1,
+     2
+    ],
+    "standings": [
+     {
+      "entryId": "s1",
+      "label": "Asha",
+      "score": 3,
+      "rank": 1,
+      "tiedWith": 1,
+      "prize": "50000000"
+     },
+     {
+      "entryId": "s2",
+      "label": "Bilal",
+      "score": 3,
+      "rank": 1,
+      "tiedWith": 1,
+      "prize": "50000000"
+     },
+     {
+      "entryId": "s3",
+      "label": "Chen",
+      "score": 2,
+      "rank": 2,
+      "tiedWith": 0,
+      "prize": "0"
+     },
+     {
+      "entryId": "s4",
+      "label": "Dev",
+      "score": 0,
+      "rank": 3,
+      "tiedWith": 0,
+      "prize": "0"
+     }
+    ],
+    "owners": [
+     {
+      "entryId": "s1",
+      "userId": "asha",
+      "contribution": "0",
+      "weight": 1,
+      "gross": "50000000",
+      "net": "50000000",
+      "result": "won"
+     },
+     {
+      "entryId": "s2",
+      "userId": "bilal",
+      "contribution": "0",
+      "weight": 1,
+      "gross": "50000000",
+      "net": "50000000",
+      "result": "won"
+     },
+     {
+      "entryId": "s3",
+      "userId": "chen",
+      "contribution": "0",
+      "weight": 1,
+      "gross": "0",
+      "net": "0",
+      "result": "lost"
+     },
+     {
+      "entryId": "s4",
+      "userId": "dev",
+      "contribution": "0",
+      "weight": 1,
+      "gross": "0",
+      "net": "0",
+      "result": "lost"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C03-void-question",
+   "description": "Question 2 is void for everyone and excluded from scoring; Asha wins alone.",
+   "terms": {
+    "feeBps": 0,
+    "feeBasis": "entry_fees",
+    "creatorShareBps": 0,
+    "minEntries": 2,
+    "prizeBandsBps": [
+     10000
+    ],
+    "minQuestions": 2,
+    "maxQuestions": 8
+   },
+   "sponsor": "0",
+   "results": [
+    "yes",
+    "void",
+    "no"
+   ],
+   "entries": [
+    {
+     "entryId": "s1",
+     "label": "Asha",
+     "lockSeq": 1,
+     "answers": [
+      "yes",
+      "no",
+      "no"
+     ],
+     "roster": [
+      {
+       "userId": "asha",
+       "contribution": "50000000",
+       "weight": 1
+      }
+     ]
+    },
+    {
+     "entryId": "s2",
+     "label": "Bilal",
+     "lockSeq": 2,
+     "answers": [
+      "yes",
+      "yes",
+      "yes"
+     ],
+     "roster": [
+      {
+       "userId": "bilal",
+       "contribution": "50000000",
+       "weight": 1
+      }
+     ]
+    },
+    {
+     "entryId": "s3",
+     "label": "Chen",
+     "lockSeq": 3,
+     "answers": [
+      "no",
+      "yes",
+      "no"
+     ],
+     "roster": [
+      {
+       "userId": "chen",
+       "contribution": "50000000",
+       "weight": 1
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "status": "settled",
+    "reason": null,
+    "entryPot": "150000000",
+    "sponsor": "0",
+    "sponsorReturned": "0",
+    "fee": "0",
+    "creatorFee": "0",
+    "platformFee": "0",
+    "prizePot": "150000000",
+    "rounding": "0",
+    "validQuestions": [
+     0,
+     2
+    ],
+    "standings": [
+     {
+      "entryId": "s1",
+      "label": "Asha",
+      "score": 2,
+      "rank": 1,
+      "tiedWith": 0,
+      "prize": "150000000"
+     },
+     {
+      "entryId": "s2",
+      "label": "Bilal",
+      "score": 1,
+      "rank": 2,
+      "tiedWith": 1,
+      "prize": "0"
+     },
+     {
+      "entryId": "s3",
+      "label": "Chen",
+      "score": 1,
+      "rank": 2,
+      "tiedWith": 1,
+      "prize": "0"
+     }
+    ],
+    "owners": [
+     {
+      "entryId": "s1",
+      "userId": "asha",
+      "contribution": "50000000",
+      "weight": 1,
+      "gross": "150000000",
+      "net": "100000000",
+      "result": "won"
+     },
+     {
+      "entryId": "s2",
+      "userId": "bilal",
+      "contribution": "50000000",
+      "weight": 1,
+      "gross": "0",
+      "net": "-50000000",
+      "result": "lost"
+     },
+     {
+      "entryId": "s3",
+      "userId": "chen",
+      "contribution": "50000000",
+      "weight": 1,
+      "gross": "0",
+      "net": "-50000000",
+      "result": "lost"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C04-minimum-entries-not-met",
+   "description": "Terms need 3 entries, only 2 locked: entry fees refunded and sponsor returned.",
+   "terms": {
+    "feeBps": 0,
+    "feeBasis": "entry_fees",
+    "creatorShareBps": 0,
+    "minEntries": 3,
+    "prizeBandsBps": [
+     10000
+    ],
+    "minQuestions": 2,
+    "maxQuestions": 8
+   },
+   "sponsor": "50000000",
+   "results": [
+    "yes",
+    "yes",
+    "no"
+   ],
+   "entries": [
+    {
+     "entryId": "s1",
+     "label": "Asha",
+     "lockSeq": 1,
+     "answers": [
+      "yes",
+      "yes",
+      "no"
+     ],
+     "roster": [
+      {
+       "userId": "asha",
+       "contribution": "100000000",
+       "weight": 1
+      }
+     ]
+    },
+    {
+     "entryId": "s2",
+     "label": "Bilal",
+     "lockSeq": 2,
+     "answers": [
+      "yes",
+      "yes",
+      "no"
+     ],
+     "roster": [
+      {
+       "userId": "bilal",
+       "contribution": "100000000",
+       "weight": 1
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "status": "cancelled",
+    "reason": "minimum_entries_not_met",
+    "entryPot": "200000000",
+    "sponsor": "50000000",
+    "sponsorReturned": "50000000",
+    "fee": "0",
+    "creatorFee": "0",
+    "platformFee": "0",
+    "prizePot": "0",
+    "rounding": "0",
+    "standings": [],
+    "owners": [
+     {
+      "entryId": "s1",
+      "userId": "asha",
+      "contribution": "100000000",
+      "gross": "100000000",
+      "net": "0",
+      "result": "refunded"
+     },
+     {
+      "entryId": "s2",
+      "userId": "bilal",
+      "contribution": "100000000",
+      "gross": "100000000",
+      "net": "0",
+      "result": "refunded"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C05-all-questions-void",
+   "description": "Every question void: contest cancelled, entries refunded.",
+   "terms": {
+    "feeBps": 0,
+    "feeBasis": "entry_fees",
+    "creatorShareBps": 0,
+    "minEntries": 2,
+    "prizeBandsBps": [
+     10000
+    ],
+    "minQuestions": 2,
+    "maxQuestions": 8
+   },
+   "sponsor": "0",
+   "results": [
+    "void",
+    "void",
+    "void"
+   ],
+   "entries": [
+    {
+     "entryId": "s1",
+     "label": "Asha",
+     "lockSeq": 1,
+     "answers": [
+      "yes",
+      "yes",
+      "no"
+     ],
+     "roster": [
+      {
+       "userId": "asha",
+       "contribution": "100000000",
+       "weight": 1
+      }
+     ]
+    },
+    {
+     "entryId": "s2",
+     "label": "Bilal",
+     "lockSeq": 2,
+     "answers": [
+      "no",
+      "no",
+      "yes"
+     ],
+     "roster": [
+      {
+       "userId": "bilal",
+       "contribution": "100000000",
+       "weight": 1
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "status": "cancelled",
+    "reason": "all_questions_void",
+    "entryPot": "200000000",
+    "sponsor": "0",
+    "sponsorReturned": "0",
+    "fee": "0",
+    "creatorFee": "0",
+    "platformFee": "0",
+    "prizePot": "0",
+    "rounding": "0",
+    "standings": [],
+    "owners": [
+     {
+      "entryId": "s1",
+      "userId": "asha",
+      "contribution": "100000000",
+      "gross": "100000000",
+      "net": "0",
+      "result": "refunded"
+     },
+     {
+      "entryId": "s2",
+      "userId": "bilal",
+      "contribution": "100000000",
+      "gross": "100000000",
+      "net": "0",
+      "result": "refunded"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C06-three-way-tie-rounding",
+   "description": "Sponsor 100, three entrants tie: 33.333333 each, 1 micro-credit to rounding.",
+   "terms": {
+    "feeBps": 0,
+    "feeBasis": "entry_fees",
+    "creatorShareBps": 0,
+    "minEntries": 1,
+    "prizeBandsBps": [
+     10000
+    ],
+    "minQuestions": 2,
+    "maxQuestions": 8
+   },
+   "sponsor": "100000000",
+   "results": [
+    "yes",
+    "yes",
+    "no"
+   ],
+   "entries": [
+    {
+     "entryId": "s1",
+     "label": "Asha",
+     "lockSeq": 1,
+     "answers": [
+      "yes",
+      "yes",
+      "no"
+     ],
+     "roster": [
+      {
+       "userId": "asha",
+       "contribution": "0",
+       "weight": 1
+      }
+     ]
+    },
+    {
+     "entryId": "s2",
+     "label": "Bilal",
+     "lockSeq": 2,
+     "answers": [
+      "yes",
+      "yes",
+      "no"
+     ],
+     "roster": [
+      {
+       "userId": "bilal",
+       "contribution": "0",
+       "weight": 1
+      }
+     ]
+    },
+    {
+     "entryId": "s3",
+     "label": "Chen",
+     "lockSeq": 3,
+     "answers": [
+      "yes",
+      "yes",
+      "no"
+     ],
+     "roster": [
+      {
+       "userId": "chen",
+       "contribution": "0",
+       "weight": 1
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "status": "settled",
+    "reason": null,
+    "entryPot": "0",
+    "sponsor": "100000000",
+    "sponsorReturned": "0",
+    "fee": "0",
+    "creatorFee": "0",
+    "platformFee": "0",
+    "prizePot": "100000000",
+    "rounding": "1",
+    "validQuestions": [
+     0,
+     1,
+     2
+    ],
+    "standings": [
+     {
+      "entryId": "s1",
+      "label": "Asha",
+      "score": 3,
+      "rank": 1,
+      "tiedWith": 2,
+      "prize": "33333333"
+     },
+     {
+      "entryId": "s2",
+      "label": "Bilal",
+      "score": 3,
+      "rank": 1,
+      "tiedWith": 2,
+      "prize": "33333333"
+     },
+     {
+      "entryId": "s3",
+      "label": "Chen",
+      "score": 3,
+      "rank": 1,
+      "tiedWith": 2,
+      "prize": "33333333"
+     }
+    ],
+    "owners": [
+     {
+      "entryId": "s1",
+      "userId": "asha",
+      "contribution": "0",
+      "weight": 1,
+      "gross": "33333333",
+      "net": "33333333",
+      "result": "won"
+     },
+     {
+      "entryId": "s2",
+      "userId": "bilal",
+      "contribution": "0",
+      "weight": 1,
+      "gross": "33333333",
+      "net": "33333333",
+      "result": "won"
+     },
+     {
+      "entryId": "s3",
+      "userId": "chen",
+      "contribution": "0",
+      "weight": 1,
+      "gross": "33333333",
+      "net": "33333333",
+      "result": "won"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C07-team-equal-split-rounding",
+   "description": "Two 90-credit teams of three plus 100 sponsor; winning team's 280 split 1/1/1 -> 93.333333 each.",
+   "terms": {
+    "feeBps": 0,
+    "feeBasis": "entry_fees",
+    "creatorShareBps": 0,
+    "minEntries": 2,
+    "prizeBandsBps": [
+     10000
+    ],
+    "minQuestions": 2,
+    "maxQuestions": 8
+   },
+   "sponsor": "100000000",
+   "results": [
+    "yes",
+    "yes",
+    "no"
+   ],
+   "entries": [
+    {
+     "entryId": "t1",
+     "label": "Team One",
+     "lockSeq": 1,
+     "answers": [
+      "yes",
+      "yes",
+      "no"
+     ],
+     "roster": [
+      {
+       "userId": "asha",
+       "contribution": "30000000",
+       "weight": 30000000
+      },
+      {
+       "userId": "bilal",
+       "contribution": "30000000",
+       "weight": 30000000
+      },
+      {
+       "userId": "chen",
+       "contribution": "30000000",
+       "weight": 30000000
+      }
+     ]
+    },
+    {
+     "entryId": "t2",
+     "label": "Team Two",
+     "lockSeq": 2,
+     "answers": [
+      "no",
+      "no",
+      "yes"
+     ],
+     "roster": [
+      {
+       "userId": "dev",
+       "contribution": "30000000",
+       "weight": 30000000
+      },
+      {
+       "userId": "esha",
+       "contribution": "30000000",
+       "weight": 30000000
+      },
+      {
+       "userId": "farid",
+       "contribution": "30000000",
+       "weight": 30000000
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "status": "settled",
+    "reason": null,
+    "entryPot": "180000000",
+    "sponsor": "100000000",
+    "sponsorReturned": "0",
+    "fee": "0",
+    "creatorFee": "0",
+    "platformFee": "0",
+    "prizePot": "280000000",
+    "rounding": "1",
+    "validQuestions": [
+     0,
+     1,
+     2
+    ],
+    "standings": [
+     {
+      "entryId": "t1",
+      "label": "Team One",
+      "score": 3,
+      "rank": 1,
+      "tiedWith": 0,
+      "prize": "280000000"
+     },
+     {
+      "entryId": "t2",
+      "label": "Team Two",
+      "score": 0,
+      "rank": 2,
+      "tiedWith": 0,
+      "prize": "0"
+     }
+    ],
+    "owners": [
+     {
+      "entryId": "t1",
+      "userId": "asha",
+      "contribution": "30000000",
+      "weight": 30000000,
+      "gross": "93333333",
+      "net": "63333333",
+      "result": "won"
+     },
+     {
+      "entryId": "t1",
+      "userId": "bilal",
+      "contribution": "30000000",
+      "weight": 30000000,
+      "gross": "93333333",
+      "net": "63333333",
+      "result": "won"
+     },
+     {
+      "entryId": "t1",
+      "userId": "chen",
+      "contribution": "30000000",
+      "weight": 30000000,
+      "gross": "93333333",
+      "net": "63333333",
+      "result": "won"
+     },
+     {
+      "entryId": "t2",
+      "userId": "dev",
+      "contribution": "30000000",
+      "weight": 30000000,
+      "gross": "0",
+      "net": "-30000000",
+      "result": "lost"
+     },
+     {
+      "entryId": "t2",
+      "userId": "esha",
+      "contribution": "30000000",
+      "weight": 30000000,
+      "gross": "0",
+      "net": "-30000000",
+      "result": "lost"
+     },
+     {
+      "entryId": "t2",
+      "userId": "farid",
+      "contribution": "30000000",
+      "weight": 30000000,
+      "gross": "0",
+      "net": "-30000000",
+      "result": "lost"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C08-fee-on-entries-only",
+   "description": "5% fee on 4x25 entry fees (half to creator) plus 40 sponsor: prize pot 135 to the single winner.",
+   "terms": {
+    "feeBps": 500,
+    "feeBasis": "entry_fees",
+    "creatorShareBps": 5000,
+    "minEntries": 2,
+    "prizeBandsBps": [
+     10000
+    ],
+    "minQuestions": 2,
+    "maxQuestions": 8
+   },
+   "sponsor": "40000000",
+   "results": [
+    "yes",
+    "yes",
+    "no"
+   ],
+   "entries": [
+    {
+     "entryId": "s1",
+     "label": "Asha",
+     "lockSeq": 1,
+     "answers": [
+      "yes",
+      "yes",
+      "no"
+     ],
+     "roster": [
+      {
+       "userId": "asha",
+       "contribution": "25000000",
+       "weight": 1
+      }
+     ]
+    },
+    {
+     "entryId": "s2",
+     "label": "Bilal",
+     "lockSeq": 2,
+     "answers": [
+      "yes",
+      "no",
+      "no"
+     ],
+     "roster": [
+      {
+       "userId": "bilal",
+       "contribution": "25000000",
+       "weight": 1
+      }
+     ]
+    },
+    {
+     "entryId": "s3",
+     "label": "Chen",
+     "lockSeq": 3,
+     "answers": [
+      "no",
+      "no",
+      "no"
+     ],
+     "roster": [
+      {
+       "userId": "chen",
+       "contribution": "25000000",
+       "weight": 1
+      }
+     ]
+    },
+    {
+     "entryId": "s4",
+     "label": "Dev",
+     "lockSeq": 4,
+     "answers": [
+      "no",
+      "no",
+      "yes"
+     ],
+     "roster": [
+      {
+       "userId": "dev",
+       "contribution": "25000000",
+       "weight": 1
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "status": "settled",
+    "reason": null,
+    "entryPot": "100000000",
+    "sponsor": "40000000",
+    "sponsorReturned": "0",
+    "fee": "5000000",
+    "creatorFee": "2500000",
+    "platformFee": "2500000",
+    "prizePot": "135000000",
+    "rounding": "0",
+    "validQuestions": [
+     0,
+     1,
+     2
+    ],
+    "standings": [
+     {
+      "entryId": "s1",
+      "label": "Asha",
+      "score": 3,
+      "rank": 1,
+      "tiedWith": 0,
+      "prize": "135000000"
+     },
+     {
+      "entryId": "s2",
+      "label": "Bilal",
+      "score": 2,
+      "rank": 2,
+      "tiedWith": 0,
+      "prize": "0"
+     },
+     {
+      "entryId": "s3",
+      "label": "Chen",
+      "score": 1,
+      "rank": 3,
+      "tiedWith": 0,
+      "prize": "0"
+     },
+     {
+      "entryId": "s4",
+      "label": "Dev",
+      "score": 0,
+      "rank": 4,
+      "tiedWith": 0,
+      "prize": "0"
+     }
+    ],
+    "owners": [
+     {
+      "entryId": "s1",
+      "userId": "asha",
+      "contribution": "25000000",
+      "weight": 1,
+      "gross": "135000000",
+      "net": "110000000",
+      "result": "won"
+     },
+     {
+      "entryId": "s2",
+      "userId": "bilal",
+      "contribution": "25000000",
+      "weight": 1,
+      "gross": "0",
+      "net": "-25000000",
+      "result": "lost"
+     },
+     {
+      "entryId": "s3",
+      "userId": "chen",
+      "contribution": "25000000",
+      "weight": 1,
+      "gross": "0",
+      "net": "-25000000",
+      "result": "lost"
+     },
+     {
+      "entryId": "s4",
+      "userId": "dev",
+      "contribution": "25000000",
+      "weight": 1,
+      "gross": "0",
+      "net": "-25000000",
+      "result": "lost"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C09-bands-alternative",
+   "description": "ALTERNATIVE, not the v1 default: 60/30/10 bands, tie for 2nd pools 30%+10% and splits it.",
+   "terms": {
+    "feeBps": 0,
+    "feeBasis": "entry_fees",
+    "creatorShareBps": 0,
+    "minEntries": 2,
+    "prizeBandsBps": [
+     6000,
+     3000,
+     1000
+    ],
+    "minQuestions": 2,
+    "maxQuestions": 8
+   },
+   "sponsor": "0",
+   "results": [
+    "yes",
+    "yes",
+    "no"
+   ],
+   "entries": [
+    {
+     "entryId": "s1",
+     "label": "Asha",
+     "lockSeq": 1,
+     "answers": [
+      "yes",
+      "yes",
+      "no"
+     ],
+     "roster": [
+      {
+       "userId": "asha",
+       "contribution": "100000000",
+       "weight": 1
+      }
+     ]
+    },
+    {
+     "entryId": "s2",
+     "label": "Bilal",
+     "lockSeq": 2,
+     "answers": [
+      "yes",
+      "yes",
+      "yes"
+     ],
+     "roster": [
+      {
+       "userId": "bilal",
+       "contribution": "100000000",
+       "weight": 1
+      }
+     ]
+    },
+    {
+     "entryId": "s3",
+     "label": "Chen",
+     "lockSeq": 3,
+     "answers": [
+      "yes",
+      "no",
+      "no"
+     ],
+     "roster": [
+      {
+       "userId": "chen",
+       "contribution": "100000000",
+       "weight": 1
+      }
+     ]
+    },
+    {
+     "entryId": "s4",
+     "label": "Dev",
+     "lockSeq": 4,
+     "answers": [
+      "no",
+      "no",
+      "yes"
+     ],
+     "roster": [
+      {
+       "userId": "dev",
+       "contribution": "100000000",
+       "weight": 1
+      }
+     ]
+    },
+    {
+     "entryId": "s5",
+     "label": "Esha",
+     "lockSeq": 5,
+     "answers": [
+      "no",
+      "yes",
+      "yes"
+     ],
+     "roster": [
+      {
+       "userId": "esha",
+       "contribution": "100000000",
+       "weight": 1
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "status": "settled",
+    "reason": null,
+    "entryPot": "500000000",
+    "sponsor": "0",
+    "sponsorReturned": "0",
+    "fee": "0",
+    "creatorFee": "0",
+    "platformFee": "0",
+    "prizePot": "500000000",
+    "rounding": "0",
+    "validQuestions": [
+     0,
+     1,
+     2
+    ],
+    "standings": [
+     {
+      "entryId": "s1",
+      "label": "Asha",
+      "score": 3,
+      "rank": 1,
+      "tiedWith": 0,
+      "prize": "300000000"
+     },
+     {
+      "entryId": "s2",
+      "label": "Bilal",
+      "score": 2,
+      "rank": 2,
+      "tiedWith": 1,
+      "prize": "100000000"
+     },
+     {
+      "entryId": "s3",
+      "label": "Chen",
+      "score": 2,
+      "rank": 2,
+      "tiedWith": 1,
+      "prize": "100000000"
+     },
+     {
+      "entryId": "s5",
+      "label": "Esha",
+      "score": 1,
+      "rank": 3,
+      "tiedWith": 0,
+      "prize": "0"
+     },
+     {
+      "entryId": "s4",
+      "label": "Dev",
+      "score": 0,
+      "rank": 4,
+      "tiedWith": 0,
+      "prize": "0"
+     }
+    ],
+    "owners": [
+     {
+      "entryId": "s1",
+      "userId": "asha",
+      "contribution": "100000000",
+      "weight": 1,
+      "gross": "300000000",
+      "net": "200000000",
+      "result": "won"
+     },
+     {
+      "entryId": "s2",
+      "userId": "bilal",
+      "contribution": "100000000",
+      "weight": 1,
+      "gross": "100000000",
+      "net": "0",
+      "result": "won"
+     },
+     {
+      "entryId": "s3",
+      "userId": "chen",
+      "contribution": "100000000",
+      "weight": 1,
+      "gross": "100000000",
+      "net": "0",
+      "result": "won"
+     },
+     {
+      "entryId": "s4",
+      "userId": "dev",
+      "contribution": "100000000",
+      "weight": 1,
+      "gross": "0",
+      "net": "-100000000",
+      "result": "lost"
+     },
+     {
+      "entryId": "s5",
+      "userId": "esha",
+      "contribution": "100000000",
+      "weight": 1,
+      "gross": "0",
+      "net": "-100000000",
+      "result": "lost"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C10-everyone-scores-zero",
+   "description": "No correct answers: all tie for first and split the pot (entries come back, no minimum score).",
+   "terms": {
+    "feeBps": 0,
+    "feeBasis": "entry_fees",
+    "creatorShareBps": 0,
+    "minEntries": 2,
+    "prizeBandsBps": [
+     10000
+    ],
+    "minQuestions": 2,
+    "maxQuestions": 8
+   },
+   "sponsor": "0",
+   "results": [
+    "yes",
+    "yes",
+    "no"
+   ],
+   "entries": [
+    {
+     "entryId": "s1",
+     "label": "Asha",
+     "lockSeq": 1,
+     "answers": [
+      "no",
+      "no",
+      "yes"
+     ],
+     "roster": [
+      {
+       "userId": "asha",
+       "contribution": "100000000",
+       "weight": 1
+      }
+     ]
+    },
+    {
+     "entryId": "s2",
+     "label": "Bilal",
+     "lockSeq": 2,
+     "answers": [
+      "no",
+      "no",
+      "yes"
+     ],
+     "roster": [
+      {
+       "userId": "bilal",
+       "contribution": "100000000",
+       "weight": 1
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "status": "settled",
+    "reason": null,
+    "entryPot": "200000000",
+    "sponsor": "0",
+    "sponsorReturned": "0",
+    "fee": "0",
+    "creatorFee": "0",
+    "platformFee": "0",
+    "prizePot": "200000000",
+    "rounding": "0",
+    "validQuestions": [
+     0,
+     1,
+     2
+    ],
+    "standings": [
+     {
+      "entryId": "s1",
+      "label": "Asha",
+      "score": 0,
+      "rank": 1,
+      "tiedWith": 1,
+      "prize": "100000000"
+     },
+     {
+      "entryId": "s2",
+      "label": "Bilal",
+      "score": 0,
+      "rank": 1,
+      "tiedWith": 1,
+      "prize": "100000000"
+     }
+    ],
+    "owners": [
+     {
+      "entryId": "s1",
+      "userId": "asha",
+      "contribution": "100000000",
+      "weight": 1,
+      "gross": "100000000",
+      "net": "0",
+      "result": "won"
+     },
+     {
+      "entryId": "s2",
+      "userId": "bilal",
+      "contribution": "100000000",
+      "weight": 1,
+      "gross": "100000000",
+      "net": "0",
+      "result": "won"
+     }
+    ]
+   }
+  }
+ ],
+ "joint": [
+  {
+   "id": "J01-30-20-win",
+   "description": "Plan section 8: 30 + 20 fund a 50 position returning 200 -> 120 / 80 gross.",
+   "contributions": [
+    {
+     "userId": "maya",
+     "amount": "30000000"
+    },
+    {
+     "userId": "rohan",
+     "amount": "20000000"
+    }
+   ],
+   "filledCost": "50000000",
+   "proceeds": "200000000",
+   "expected": {
+    "reserved": "50000000",
+    "filledCost": "50000000",
+    "proceeds": "200000000",
+    "refundRounding": "0",
+    "proceedsRounding": "0",
+    "owners": [
+     {
+      "userId": "maya",
+      "reserved": "30000000",
+      "refunded": "0",
+      "used": "30000000",
+      "gross": "120000000",
+      "net": "90000000"
+     },
+     {
+      "userId": "rohan",
+      "reserved": "20000000",
+      "refunded": "0",
+      "used": "20000000",
+      "gross": "80000000",
+      "net": "60000000"
+     }
+    ]
+   }
+  },
+  {
+   "id": "J02-partial-fill",
+   "description": "Only 30 of 50 fills: unused 12 / 8 refunded, owners hold 18 / 12; proceeds 120 -> 72 / 48.",
+   "contributions": [
+    {
+     "userId": "maya",
+     "amount": "30000000"
+    },
+    {
+     "userId": "rohan",
+     "amount": "20000000"
+    }
+   ],
+   "filledCost": "30000000",
+   "proceeds": "120000000",
+   "expected": {
+    "reserved": "50000000",
+    "filledCost": "30000000",
+    "proceeds": "120000000",
+    "refundRounding": "0",
+    "proceedsRounding": "0",
+    "owners": [
+     {
+      "userId": "maya",
+      "reserved": "30000000",
+      "refunded": "12000000",
+      "used": "18000000",
+      "gross": "72000000",
+      "net": "54000000"
+     },
+     {
+      "userId": "rohan",
+      "reserved": "20000000",
+      "refunded": "8000000",
+      "used": "12000000",
+      "gross": "48000000",
+      "net": "36000000"
+     }
+    ]
+   }
+  },
+  {
+   "id": "J03-loss",
+   "description": "Position loses: no proceeds, no subsidy.",
+   "contributions": [
+    {
+     "userId": "maya",
+     "amount": "30000000"
+    },
+    {
+     "userId": "rohan",
+     "amount": "20000000"
+    }
+   ],
+   "filledCost": "50000000",
+   "proceeds": "0",
+   "expected": {
+    "reserved": "50000000",
+    "filledCost": "50000000",
+    "proceeds": "0",
+    "refundRounding": "0",
+    "proceedsRounding": "0",
+    "owners": [
+     {
+      "userId": "maya",
+      "reserved": "30000000",
+      "refunded": "0",
+      "used": "30000000",
+      "gross": "0",
+      "net": "-30000000"
+     },
+     {
+      "userId": "rohan",
+      "reserved": "20000000",
+      "refunded": "0",
+      "used": "20000000",
+      "gross": "0",
+      "net": "-20000000"
+     }
+    ]
+   }
+  },
+  {
+   "id": "J04-void-leg-reprice",
+   "description": "Venue voids a leg and pays 110 instead of 200: allocate the actual 110 -> 66 / 44.",
+   "contributions": [
+    {
+     "userId": "maya",
+     "amount": "30000000"
+    },
+    {
+     "userId": "rohan",
+     "amount": "20000000"
+    }
+   ],
+   "filledCost": "50000000",
+   "proceeds": "110000000",
+   "expected": {
+    "reserved": "50000000",
+    "filledCost": "50000000",
+    "proceeds": "110000000",
+    "refundRounding": "0",
+    "proceedsRounding": "0",
+    "owners": [
+     {
+      "userId": "maya",
+      "reserved": "30000000",
+      "refunded": "0",
+      "used": "30000000",
+      "gross": "66000000",
+      "net": "36000000"
+     },
+     {
+      "userId": "rohan",
+      "reserved": "20000000",
+      "refunded": "0",
+      "used": "20000000",
+      "gross": "44000000",
+      "net": "24000000"
+     }
+    ]
+   }
+  },
+  {
+   "id": "J05-three-equal-rounding",
+   "description": "Three equal owners, proceeds 100 -> 33.333333 each, 1 micro-credit rounding.",
+   "contributions": [
+    {
+     "userId": "a",
+     "amount": "10000000"
+    },
+    {
+     "userId": "b",
+     "amount": "10000000"
+    },
+    {
+     "userId": "c",
+     "amount": "10000000"
+    }
+   ],
+   "filledCost": "30000000",
+   "proceeds": "100000000",
+   "expected": {
+    "reserved": "30000000",
+    "filledCost": "30000000",
+    "proceeds": "100000000",
+    "refundRounding": "0",
+    "proceedsRounding": "1",
+    "owners": [
+     {
+      "userId": "a",
+      "reserved": "10000000",
+      "refunded": "0",
+      "used": "10000000",
+      "gross": "33333333",
+      "net": "23333333"
+     },
+     {
+      "userId": "b",
+      "reserved": "10000000",
+      "refunded": "0",
+      "used": "10000000",
+      "gross": "33333333",
+      "net": "23333333"
+     },
+     {
+      "userId": "c",
+      "reserved": "10000000",
+      "refunded": "0",
+      "used": "10000000",
+      "gross": "33333333",
+      "net": "23333333"
+     }
+    ]
+   }
+  },
+  {
+   "id": "J06-awkward-partial",
+   "description": "10/10/10 reserved, 20 fills: refunds round down (1 micro-credit kept), proceeds 50 split by used amounts.",
+   "contributions": [
+    {
+     "userId": "a",
+     "amount": "10000000"
+    },
+    {
+     "userId": "b",
+     "amount": "10000000"
+    },
+    {
+     "userId": "c",
+     "amount": "10000000"
+    }
+   ],
+   "filledCost": "20000000",
+   "proceeds": "50000000",
+   "expected": {
+    "reserved": "30000000",
+    "filledCost": "20000000",
+    "proceeds": "50000000",
+    "refundRounding": "1",
+    "proceedsRounding": "2",
+    "owners": [
+     {
+      "userId": "a",
+      "reserved": "10000000",
+      "refunded": "3333333",
+      "used": "6666667",
+      "gross": "16666666",
+      "net": "9999999"
+     },
+     {
+      "userId": "b",
+      "reserved": "10000000",
+      "refunded": "3333333",
+      "used": "6666667",
+      "gross": "16666666",
+      "net": "9999999"
+     },
+     {
+      "userId": "c",
+      "reserved": "10000000",
+      "refunded": "3333333",
+      "used": "6666667",
+      "gross": "16666666",
+      "net": "9999999"
+     }
+    ]
+   }
+  }
+ ],
+ "ledger": [
+  {
+   "id": "L01-pool-P01",
+   "transactions": [
+    {
+     "kind": "sandbox_grant",
+     "ref": "grant:arjun",
+     "lines": [
+      {
+       "account": "issuance:sandbox-credit",
+       "amount": "-1000000000"
+      },
+      {
+       "account": "user:arjun:available",
+       "amount": "1000000000"
+      }
+     ]
+    },
+    {
+     "kind": "sandbox_grant",
+     "ref": "grant:maya",
+     "lines": [
+      {
+       "account": "issuance:sandbox-credit",
+       "amount": "-1000000000"
+      },
+      {
+       "account": "user:maya:available",
+       "amount": "1000000000"
+      }
+     ]
+    },
+    {
+     "kind": "sandbox_grant",
+     "ref": "grant:priya",
+     "lines": [
+      {
+       "account": "issuance:sandbox-credit",
+       "amount": "-1000000000"
+      },
+      {
+       "account": "user:priya:available",
+       "amount": "1000000000"
+      }
+     ]
+    },
+    {
+     "kind": "sandbox_grant",
+     "ref": "grant:rohan",
+     "lines": [
+      {
+       "account": "issuance:sandbox-credit",
+       "amount": "-1000000000"
+      },
+      {
+       "account": "user:rohan:available",
+       "amount": "1000000000"
+      }
+     ]
+    },
+    {
+     "kind": "sandbox_grant",
+     "ref": "grant:sam",
+     "lines": [
+      {
+       "account": "issuance:sandbox-credit",
+       "amount": "-1000000000"
+      },
+      {
+       "account": "user:sam:available",
+       "amount": "1000000000"
+      }
+     ]
+    },
+    {
+     "kind": "pool_commit",
+     "ref": "e1",
+     "lines": [
+      {
+       "account": "user:arjun:available",
+       "amount": "-30000000"
+      },
+      {
+       "account": "pool:p:pot",
+       "amount": "30000000"
+      }
+     ]
+    },
+    {
+     "kind": "pool_commit",
+     "ref": "e2",
+     "lines": [
+      {
+       "account": "user:priya:available",
+       "amount": "-25000000"
+      },
+      {
+       "account": "pool:p:pot",
+       "amount": "25000000"
+      }
+     ]
+    },
+    {
+     "kind": "pool_commit",
+     "ref": "e3",
+     "lines": [
+      {
+       "account": "user:rohan:available",
+       "amount": "-18000000"
+      },
+      {
+       "account": "pool:p:pot",
+       "amount": "18000000"
+      }
+     ]
+    },
+    {
+     "kind": "pool_commit",
+     "ref": "e4",
+     "lines": [
+      {
+       "account": "user:sam:available",
+       "amount": "-15000000"
+      },
+      {
+       "account": "pool:p:pot",
+       "amount": "15000000"
+      }
+     ]
+    },
+    {
+     "kind": "pool_commit",
+     "ref": "e5",
+     "lines": [
+      {
+       "account": "user:maya:available",
+       "amount": "-12000000"
+      },
+      {
+       "account": "pool:p:pot",
+       "amount": "12000000"
+      }
+     ]
+    },
+    {
+     "kind": "pool_settle",
+     "ref": "pool:p",
+     "lines": [
+      {
+       "account": "pool:p:pot",
+       "amount": "-100000000"
+      },
+      {
+       "account": "user:arjun:available",
+       "amount": "50000000"
+      },
+      {
+       "account": "user:rohan:available",
+       "amount": "30000000"
+      },
+      {
+       "account": "user:maya:available",
+       "amount": "20000000"
+      }
+     ]
+    }
+   ],
+   "finalBalances": {
+    "issuance:sandbox-credit": "-5000000000",
+    "user:arjun:available": "1020000000",
+    "user:maya:available": "1008000000",
+    "user:priya:available": "975000000",
+    "user:rohan:available": "1012000000",
+    "user:sam:available": "985000000"
+   }
+  },
+  {
+   "id": "L02-pool-P04-fee",
+   "transactions": [
+    {
+     "kind": "sandbox_grant",
+     "ref": "grant:arjun",
+     "lines": [
+      {
+       "account": "issuance:sandbox-credit",
+       "amount": "-1000000000"
+      },
+      {
+       "account": "user:arjun:available",
+       "amount": "1000000000"
+      }
+     ]
+    },
+    {
+     "kind": "sandbox_grant",
+     "ref": "grant:maya",
+     "lines": [
+      {
+       "account": "issuance:sandbox-credit",
+       "amount": "-1000000000"
+      },
+      {
+       "account": "user:maya:available",
+       "amount": "1000000000"
+      }
+     ]
+    },
+    {
+     "kind": "sandbox_grant",
+     "ref": "grant:priya",
+     "lines": [
+      {
+       "account": "issuance:sandbox-credit",
+       "amount": "-1000000000"
+      },
+      {
+       "account": "user:priya:available",
+       "amount": "1000000000"
+      }
+     ]
+    },
+    {
+     "kind": "sandbox_grant",
+     "ref": "grant:rohan",
+     "lines": [
+      {
+       "account": "issuance:sandbox-credit",
+       "amount": "-1000000000"
+      },
+      {
+       "account": "user:rohan:available",
+       "amount": "1000000000"
+      }
+     ]
+    },
+    {
+     "kind": "sandbox_grant",
+     "ref": "grant:sam",
+     "lines": [
+      {
+       "account": "issuance:sandbox-credit",
+       "amount": "-1000000000"
+      },
+      {
+       "account": "user:sam:available",
+       "amount": "1000000000"
+      }
+     ]
+    },
+    {
+     "kind": "pool_commit",
+     "ref": "e1",
+     "lines": [
+      {
+       "account": "user:arjun:available",
+       "amount": "-30000000"
+      },
+      {
+       "account": "pool:p:pot",
+       "amount": "30000000"
+      }
+     ]
+    },
+    {
+     "kind": "pool_commit",
+     "ref": "e2",
+     "lines": [
+      {
+       "account": "user:priya:available",
+       "amount": "-25000000"
+      },
+      {
+       "account": "pool:p:pot",
+       "amount": "25000000"
+      }
+     ]
+    },
+    {
+     "kind": "pool_commit",
+     "ref": "e3",
+     "lines": [
+      {
+       "account": "user:rohan:available",
+       "amount": "-18000000"
+      },
+      {
+       "account": "pool:p:pot",
+       "amount": "18000000"
+      }
+     ]
+    },
+    {
+     "kind": "pool_commit",
+     "ref": "e4",
+     "lines": [
+      {
+       "account": "user:sam:available",
+       "amount": "-15000000"
+      },
+      {
+       "account": "pool:p:pot",
+       "amount": "15000000"
+      }
+     ]
+    },
+    {
+     "kind": "pool_commit",
+     "ref": "e5",
+     "lines": [
+      {
+       "account": "user:maya:available",
+       "amount": "-12000000"
+      },
+      {
+       "account": "pool:p:pot",
+       "amount": "12000000"
+      }
+     ]
+    },
+    {
+     "kind": "pool_settle",
+     "ref": "pool:p",
+     "lines": [
+      {
+       "account": "pool:p:pot",
+       "amount": "-100000000"
+      },
+      {
+       "account": "user:arjun:available",
+       "amount": "49600000"
+      },
+      {
+       "account": "user:rohan:available",
+       "amount": "29760000"
+      },
+      {
+       "account": "user:maya:available",
+       "amount": "19840000"
+      },
+      {
+       "account": "fees:creator",
+       "amount": "400000"
+      },
+      {
+       "account": "fees:platform",
+       "amount": "400000"
+      }
+     ]
+    }
+   ],
+   "finalBalances": {
+    "fees:creator": "400000",
+    "fees:platform": "400000",
+    "issuance:sandbox-credit": "-5000000000",
+    "user:arjun:available": "1019600000",
+    "user:maya:available": "1007840000",
+    "user:priya:available": "975000000",
+    "user:rohan:available": "1011760000",
+    "user:sam:available": "985000000"
+   }
+  },
+  {
+   "id": "L03-pool-P03-void",
+   "transactions": [
+    {
+     "kind": "sandbox_grant",
+     "ref": "grant:arjun",
+     "lines": [
+      {
+       "account": "issuance:sandbox-credit",
+       "amount": "-1000000000"
+      },
+      {
+       "account": "user:arjun:available",
+       "amount": "1000000000"
+      }
+     ]
+    },
+    {
+     "kind": "sandbox_grant",
+     "ref": "grant:maya",
+     "lines": [
+      {
+       "account": "issuance:sandbox-credit",
+       "amount": "-1000000000"
+      },
+      {
+       "account": "user:maya:available",
+       "amount": "1000000000"
+      }
+     ]
+    },
+    {
+     "kind": "sandbox_grant",
+     "ref": "grant:priya",
+     "lines": [
+      {
+       "account": "issuance:sandbox-credit",
+       "amount": "-1000000000"
+      },
+      {
+       "account": "user:priya:available",
+       "amount": "1000000000"
+      }
+     ]
+    },
+    {
+     "kind": "sandbox_grant",
+     "ref": "grant:rohan",
+     "lines": [
+      {
+       "account": "issuance:sandbox-credit",
+       "amount": "-1000000000"
+      },
+      {
+       "account": "user:rohan:available",
+       "amount": "1000000000"
+      }
+     ]
+    },
+    {
+     "kind": "sandbox_grant",
+     "ref": "grant:sam",
+     "lines": [
+      {
+       "account": "issuance:sandbox-credit",
+       "amount": "-1000000000"
+      },
+      {
+       "account": "user:sam:available",
+       "amount": "1000000000"
+      }
+     ]
+    },
+    {
+     "kind": "pool_commit",
+     "ref": "e1",
+     "lines": [
+      {
+       "account": "user:arjun:available",
+       "amount": "-30000000"
+      },
+      {
+       "account": "pool:p:pot",
+       "amount": "30000000"
+      }
+     ]
+    },
+    {
+     "kind": "pool_commit",
+     "ref": "e2",
+     "lines": [
+      {
+       "account": "user:priya:available",
+       "amount": "-25000000"
+      },
+      {
+       "account": "pool:p:pot",
+       "amount": "25000000"
+      }
+     ]
+    },
+    {
+     "kind": "pool_commit",
+     "ref": "e3",
+     "lines": [
+      {
+       "account": "user:rohan:available",
+       "amount": "-18000000"
+      },
+      {
+       "account": "pool:p:pot",
+       "amount": "18000000"
+      }
+     ]
+    },
+    {
+     "kind": "pool_commit",
+     "ref": "e4",
+     "lines": [
+      {
+       "account": "user:sam:available",
+       "amount": "-15000000"
+      },
+      {
+       "account": "pool:p:pot",
+       "amount": "15000000"
+      }
+     ]
+    },
+    {
+     "kind": "pool_commit",
+     "ref": "e5",
+     "lines": [
+      {
+       "account": "user:maya:available",
+       "amount": "-12000000"
+      },
+      {
+       "account": "pool:p:pot",
+       "amount": "12000000"
+      }
+     ]
+    },
+    {
+     "kind": "pool_refund",
+     "ref": "pool:p",
+     "lines": [
+      {
+       "account": "pool:p:pot",
+       "amount": "-100000000"
+      },
+      {
+       "account": "user:arjun:available",
+       "amount": "30000000"
+      },
+      {
+       "account": "user:priya:available",
+       "amount": "25000000"
+      },
+      {
+       "account": "user:rohan:available",
+       "amount": "18000000"
+      },
+      {
+       "account": "user:sam:available",
+       "amount": "15000000"
+      },
+      {
+       "account": "user:maya:available",
+       "amount": "12000000"
+      }
+     ]
+    }
+   ],
+   "finalBalances": {
+    "issuance:sandbox-credit": "-5000000000",
+    "user:arjun:available": "1000000000",
+    "user:maya:available": "1000000000",
+    "user:priya:available": "1000000000",
+    "user:rohan:available": "1000000000",
+    "user:sam:available": "1000000000"
+   }
+  },
+  {
+   "id": "L04-joint-J02-partial",
+   "transactions": [
+    {
+     "kind": "sandbox_grant",
+     "ref": "grant:maya",
+     "lines": [
+      {
+       "account": "issuance:sandbox-credit",
+       "amount": "-1000000000"
+      },
+      {
+       "account": "user:maya:available",
+       "amount": "1000000000"
+      }
+     ]
+    },
+    {
+     "kind": "sandbox_grant",
+     "ref": "grant:rohan",
+     "lines": [
+      {
+       "account": "issuance:sandbox-credit",
+       "amount": "-1000000000"
+      },
+      {
+       "account": "user:rohan:available",
+       "amount": "1000000000"
+      }
+     ]
+    },
+    {
+     "kind": "intent_reserve",
+     "ref": "intent:i:maya",
+     "lines": [
+      {
+       "account": "user:maya:available",
+       "amount": "-30000000"
+      },
+      {
+       "account": "user:maya:reserved",
+       "amount": "30000000"
+      }
+     ]
+    },
+    {
+     "kind": "intent_reserve",
+     "ref": "intent:i:rohan",
+     "lines": [
+      {
+       "account": "user:rohan:available",
+       "amount": "-20000000"
+      },
+      {
+       "account": "user:rohan:reserved",
+       "amount": "20000000"
+      }
+     ]
+    },
+    {
+     "kind": "intent_fill",
+     "ref": "intent:i",
+     "lines": [
+      {
+       "account": "user:maya:reserved",
+       "amount": "-18000000"
+      },
+      {
+       "account": "user:rohan:reserved",
+       "amount": "-12000000"
+      },
+      {
+       "account": "venue:sandbox:clearing",
+       "amount": "30000000"
+      }
+     ]
+    },
+    {
+     "kind": "intent_release_unused",
+     "ref": "intent:i",
+     "lines": [
+      {
+       "account": "user:maya:reserved",
+       "amount": "-12000000"
+      },
+      {
+       "account": "user:rohan:reserved",
+       "amount": "-8000000"
+      },
+      {
+       "account": "user:maya:available",
+       "amount": "12000000"
+      },
+      {
+       "account": "user:rohan:available",
+       "amount": "8000000"
+      }
+     ]
+    },
+    {
+     "kind": "intent_settle",
+     "ref": "intent:i",
+     "lines": [
+      {
+       "account": "venue:sandbox:clearing",
+       "amount": "-120000000"
+      },
+      {
+       "account": "user:maya:available",
+       "amount": "72000000"
+      },
+      {
+       "account": "user:rohan:available",
+       "amount": "48000000"
+      }
+     ]
+    }
+   ],
+   "finalBalances": {
+    "issuance:sandbox-credit": "-2000000000",
+    "user:maya:available": "1054000000",
+    "user:rohan:available": "1036000000",
+    "venue:sandbox:clearing": "-90000000"
+   }
+  }
+ ],
+ "rejectedAlternatives": [
+  {
+   "id": "R01-fee-on-total-pot",
+   "description": "5% fee on the whole 100 pot instead of the losing side (P09 inputs).",
+   "winnerStake": "33000000",
+   "winnerGross": "31666666",
+   "winnerNet": "-1333334",
+   "why": "Winners on a heavy favourite receive less than their stake back; losing-side fee (P09) avoids this."
+  }
+ ]
+}

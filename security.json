@@ -1,0 +1,13 @@
+{
+  "name": "Sledge",
+  "logo": "https://solana.com/src/img/branding/solanaLogoMark.png",
+  "description": "Pari-mutuel prediction pools and team competitions for cricket and football friend groups. Devnet test deployment.",
+  "project_url": "https://github.com/SledgeUp",
+  "contacts": ["link:https://github.com/SledgeUp/sledge-protocol/issues"],
+  "policy": "https://github.com/SledgeUp/sledge-protocol/security/policy",
+  "preferred_languages": ["en"],
+  "source_code": "https://github.com/SledgeUp/sledge-protocol",
+  "source_release": "v0.1.0",
+  "auditors": [],
+  "version": "0.1.0"
+}
