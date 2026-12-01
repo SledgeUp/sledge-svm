@@ -4,8 +4,9 @@
 
 Sledge is a Solana program for prediction pools and team competitions run by cricket and football friend groups. Somebody in the group chat asks "Will Kohli score 50 today?", friends back Yes or No, and the program holds the pot and pays the winners. There is no house, no market maker and nobody holding the cash.
 
-- **Program (devnet):** `6r2eQFQed2DD9PzfgQ3cf5SUkQC5JS4tsfgLw1xkaQR3`
-- **App, Blinks and keeper:** [SledgeUp/sledge-app](https://github.com/SledgeUp/sledge-app)
+- **Program (devnet):** [`6r2eQFQed2DD9PzfgQ3cf5SUkQC5JS4tsfgLw1xkaQR3`](https://explorer.solana.com/address/6r2eQFQed2DD9PzfgQ3cf5SUkQC5JS4tsfgLw1xkaQR3?cluster=devnet), deployed 2 Dec 2026 (upgradeable).
+- **Test USDC mint (devnet):** [`CLtCRJ2tAqnGaVZ1hoFbVVrHKZ77nNkp4RvMypvnwm2F`](https://explorer.solana.com/address/CLtCRJ2tAqnGaVZ1hoFbVVrHKZ77nNkp4RvMypvnwm2F?cluster=devnet), 6 decimals. The relayer is the mint authority so the faucet can top up new wallets.
+- **API, relayer, Blinks and keeper:** [SledgeUp/sledge-backend](https://github.com/SledgeUp/sledge-backend). **Web app:** [SledgeUp/sledge-frontend](https://github.com/SledgeUp/sledge-frontend).
 
 ## What it does
 
