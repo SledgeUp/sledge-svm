@@ -94,21 +94,33 @@ pub fn split_floor(amount: u64, weights: &[u64]) -> (Vec<u64>, u64) {
 // Competitions
 // ---------------------------------------------------------------------------
 
-/// Bit mask with the low `n` bits set.
+/// Bit mask with the low `n` bits set (up to 32 legs).
 #[inline]
-pub fn question_mask(n_questions: u8) -> u8 {
-    if n_questions >= 8 {
-        0xFF
+pub fn question_mask(n_questions: u8) -> u32 {
+    if n_questions >= 32 {
+        u32::MAX
     } else {
-        ((1u16 << n_questions) - 1) as u8
+        (1u32 << n_questions) - 1
     }
+}
+
+/// Number of legs that count (not void).
+#[inline]
+pub fn valid_legs(n_questions: u8, results_void: u32) -> u8 {
+    (question_mask(n_questions) & !results_void).count_ones() as u8
 }
 
 /// Score = correct answers over non-void questions. Bit i of `answers_yes` /
 /// `results_yes` is 1 for Yes; bit i of `results_void` marks question i void.
-pub fn contest_score(answers_yes: u8, results_yes: u8, results_void: u8, n_questions: u8) -> u8 {
+pub fn contest_score(answers_yes: u32, results_yes: u32, results_void: u32, n_questions: u8) -> u8 {
     let valid = question_mask(n_questions) & !results_void;
     (!(answers_yes ^ results_yes) & valid).count_ones() as u8
+}
+
+/// Perfect-only contests pay nothing when the best entry missed a counted leg.
+#[inline]
+pub fn no_winner(perfect_only: bool, max_score: u8, n_questions: u8, results_void: u32) -> bool {
+    perfect_only && max_score < valid_legs(n_questions, results_void)
 }
 
 /// Contest economics once results are final: (fee, creator fee, prize pot).
@@ -120,7 +132,7 @@ pub fn contest_pot(entry_pot: u64, sponsor: u64, fee_bps: u16, creator_share_bps
 }
 
 /// Whether a finalised contest is cancelled (everything refunded).
-pub fn contest_cancel_reason(locked_entries: u32, min_entries: u16, results_void: u8, n_questions: u8) -> Option<RefundReason> {
+pub fn contest_cancel_reason(locked_entries: u32, min_entries: u16, results_void: u32, n_questions: u8) -> Option<RefundReason> {
     if locked_entries < min_entries as u32 {
         return Some(RefundReason::MinimumNotMet);
     }

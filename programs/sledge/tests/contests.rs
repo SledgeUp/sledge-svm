@@ -7,10 +7,10 @@ use solana_signer::Signer;
 use sledge::state::*;
 
 // Answers and results as bit masks: bit i = Yes on question i.
-const YYN: u8 = 0b011;
-const YNN: u8 = 0b001;
-const NNN: u8 = 0b000;
-const NNY: u8 = 0b100;
+const YYN: u32 = 0b011;
+const YNN: u32 = 0b001;
+const NNN: u32 = 0b000;
+const NNY: u32 = 0b100;
 
 fn pks(ks: &[&Keypair]) -> Vec<Pubkey> {
     ks.iter().map(|k| k.pubkey()).collect()
@@ -203,7 +203,7 @@ fn entry_guards() {
     assert!(env.create_entry(&contest, &a, "x", YYN, pks(&[&b]), vec![10 * USDC]).is_err(), "leader must be a member");
     assert!(env.create_entry(&contest, &a, "x", YYN, pks(&[&a, &a]), vec![5 * USDC, 5 * USDC]).is_err(), "distinct members");
     let mut bad = env.contest_args(12, host.pubkey(), 0, 1);
-    bad.questions = vec!["only one".into()];
+    bad.n_questions = 1;
     assert!(env.create_contest(&host, bad).is_err(), "at least 2 questions");
     env.warp(3601);
     assert!(env.propose_results(&contest, &host, 0b011, 0b011).is_err(), "a question can't be Yes and void");

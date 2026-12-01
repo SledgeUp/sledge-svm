@@ -80,7 +80,7 @@ pub mod sledge {
     pub fn create_entry(
         ctx: Context<CreateEntry>,
         label: String,
-        answers_yes: u8,
+        answers_yes: u32,
         members: Vec<Pubkey>,
         shares: Vec<u64>,
     ) -> Result<()> {
@@ -91,7 +91,7 @@ pub mod sledge {
         instructions::contest::handle_fund_entry(ctx)
     }
 
-    pub fn propose_results(ctx: Context<ProposeResults>, yes: u8, void: u8) -> Result<()> {
+    pub fn propose_results(ctx: Context<ProposeResults>, yes: u32, void: u32) -> Result<()> {
         instructions::contest::handle_propose_results(ctx, yes, void)
     }
 
@@ -99,7 +99,7 @@ pub mod sledge {
         instructions::contest::handle_object_results(ctx)
     }
 
-    pub fn arbitrate_contest(ctx: Context<ArbitrateContest>, yes: u8, void: u8) -> Result<()> {
+    pub fn arbitrate_contest(ctx: Context<ArbitrateContest>, yes: u32, void: u32) -> Result<()> {
         instructions::contest::handle_arbitrate_contest(ctx, yes, void)
     }
 

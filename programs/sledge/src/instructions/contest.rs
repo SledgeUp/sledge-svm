@@ -21,13 +21,17 @@ use crate::{
 pub struct CreateContestArgs {
     pub nonce: u64,
     pub title: String,
-    pub questions: Vec<String>,
+    /// SHA-256 of the canonical leg list; the text is stored off-chain.
+    pub legs_hash: [u8; 32],
+    pub n_questions: u8,
     pub group_id: [u8; 16],
     pub entry_fee: u64,
     pub fee_bps: u16,
     pub creator_share_bps: u16,
     pub min_entries: u16,
     pub max_team: u8,
+    /// Parlay rule: pay only entries correct on every non-void leg, refund if none.
+    pub perfect_only: bool,
     pub close_at: i64,
     pub objection_secs: u32,
     pub resolve_window_secs: u32,
@@ -70,12 +74,8 @@ pub fn handle_create_contest(ctx: Context<CreateContest>, args: CreateContestArg
     let config = &mut ctx.accounts.config;
     require!(!config.paused, SledgeError::Paused);
     let now = Clock::get()?.unix_timestamp;
-    let n = args.questions.len();
-    require!((MIN_QUESTIONS as usize..=MAX_QUESTIONS as usize).contains(&n), SledgeError::BadQuestionCount);
-    require!(
-        args.questions.iter().all(|q| !q.trim().is_empty() && q.len() <= MAX_CONTEST_QUESTION_LEN),
-        SledgeError::BadQuestion
-    );
+    require!((MIN_QUESTIONS..=MAX_QUESTIONS).contains(&args.n_questions), SledgeError::BadQuestionCount);
+    require!(args.legs_hash != [0u8; 32], SledgeError::BadLegsHash);
     require!(!args.title.trim().is_empty() && args.title.len() <= MAX_TITLE_LEN, SledgeError::BadQuestion);
     require!(args.close_at > now, SledgeError::CloseInPast);
     require!(args.fee_bps <= MAX_FEE_BPS, SledgeError::FeeTooHigh);
@@ -93,8 +93,8 @@ pub fn handle_create_contest(ctx: Context<CreateContest>, args: CreateContestArg
     c.resolver = args.resolver;
     c.nonce = args.nonce;
     c.title = args.title;
-    c.n_questions = n as u8;
-    c.questions = args.questions;
+    c.n_questions = args.n_questions;
+    c.legs_hash = args.legs_hash;
     c.group_id = args.group_id;
     c.entry_fee = args.entry_fee;
     c.sponsor_total = 0;
@@ -102,6 +102,7 @@ pub fn handle_create_contest(ctx: Context<CreateContest>, args: CreateContestArg
     c.creator_share_bps = args.creator_share_bps;
     c.min_entries = args.min_entries;
     c.max_team = args.max_team;
+    c.perfect_only = args.perfect_only;
     c.created_at = now;
     c.close_at = args.close_at;
     c.objection_secs = args.objection_secs;
@@ -110,7 +111,14 @@ pub fn handle_create_contest(ctx: Context<CreateContest>, args: CreateContestArg
     c.bump = ctx.bumps.contest;
     c.vault_bump = ctx.bumps.vault;
     config.contests_created += 1;
-    emit!(ContestCreated { contest: c.key(), creator: c.creator, entry_fee: c.entry_fee, close_at: c.close_at });
+    emit!(ContestCreated {
+        contest: c.key(),
+        creator: c.creator,
+        entry_fee: c.entry_fee,
+        close_at: c.close_at,
+        n_questions: c.n_questions,
+        perfect_only: c.perfect_only,
+    });
     Ok(())
 }
 
@@ -177,7 +185,7 @@ pub struct CreateEntry<'info> {
 pub fn handle_create_entry(
     ctx: Context<CreateEntry>,
     label: String,
-    answers_yes: u8,
+    answers_yes: u32,
     members: Vec<Pubkey>,
     shares: Vec<u64>,
 ) -> Result<()> {
@@ -257,12 +265,14 @@ pub fn handle_fund_entry(ctx: Context<FundEntry>) -> Result<()> {
         transfer_checked(CpiContext::new(ctx.accounts.token_program.key(), accounts), share, ctx.accounts.mint.decimals)?;
     }
     e.funded_mask |= 1 << i;
+    // Every funded member is owed a claim (a prize share, zero, or a refund if
+    // the entry never locks), so sweep must wait for all of them.
+    c.members_to_claim += 1;
     if e.all_funded() {
         e.locked = true;
         c.locked_entries += 1;
         e.lock_seq = c.locked_entries;
         c.entry_pot = c.entry_pot.checked_add(c.entry_fee).ok_or(SledgeError::Overflow)?;
-        c.members_to_claim += e.n_members as u32;
         emit!(EntryLocked { contest: c.key(), entry: e.key(), lock_seq: e.lock_seq });
     }
     Ok(())
@@ -272,7 +282,7 @@ pub fn handle_fund_entry(ctx: Context<FundEntry>) -> Result<()> {
 // results: propose -> (object -> arbitrate) -> finalize
 // ---------------------------------------------------------------------------
 
-fn settle_contest(c: &mut Contest, yes: u8, void: u8, now: i64) {
+fn settle_contest(c: &mut Contest, yes: u32, void: u32, now: i64) {
     c.results_yes = yes;
     c.results_void = void;
     c.status = Status::Final;
@@ -287,7 +297,7 @@ fn settle_contest(c: &mut Contest, yes: u8, void: u8, now: i64) {
     c.sponsor_refunded = !c.cancelled || c.sponsor_total == 0;
 }
 
-fn check_results(c: &Contest, yes: u8, void: u8) -> Result<()> {
+fn check_results(c: &Contest, yes: u32, void: u32) -> Result<()> {
     let mask = math::question_mask(c.n_questions);
     require!(yes & !mask == 0 && void & !mask == 0 && yes & void == 0, SledgeError::BadAnswers);
     Ok(())
@@ -305,7 +315,7 @@ pub struct ProposeResults<'info> {
     pub contest: Box<Account<'info, Contest>>,
 }
 
-pub fn handle_propose_results(ctx: Context<ProposeResults>, yes: u8, void: u8) -> Result<()> {
+pub fn handle_propose_results(ctx: Context<ProposeResults>, yes: u32, void: u32) -> Result<()> {
     let now = Clock::get()?.unix_timestamp;
     let c = &mut ctx.accounts.contest;
     check_results(c, yes, void)?;
@@ -347,7 +357,7 @@ pub struct ArbitrateContest<'info> {
     pub contest: Box<Account<'info, Contest>>,
 }
 
-pub fn handle_arbitrate_contest(ctx: Context<ArbitrateContest>, yes: u8, void: u8) -> Result<()> {
+pub fn handle_arbitrate_contest(ctx: Context<ArbitrateContest>, yes: u32, void: u32) -> Result<()> {
     let now = Clock::get()?.unix_timestamp;
     let key = ctx.accounts.contest.key();
     let c = &mut ctx.accounts.contest;
@@ -401,8 +411,11 @@ pub struct ScoreEntry<'info> {
 }
 
 /// Permissionless. Every locked entry must be scored before prizes are paid,
-/// so ties are known exactly. Lock order never breaks a tie.
+/// so ties are known exactly. Lock order never breaks a tie. When the last
+/// entry is scored, a perfect-only contest with no perfect entry turns into a
+/// full refund (no fee, sponsor returned).
 pub fn handle_score_entry(ctx: Context<ScoreEntry>) -> Result<()> {
+    let key = ctx.accounts.contest.key();
     let c = &mut ctx.accounts.contest;
     require!(c.status == Status::Final && !c.cancelled, SledgeError::WrongState);
     let e = &mut ctx.accounts.entry;
@@ -418,6 +431,17 @@ pub fn handle_score_entry(ctx: Context<ScoreEntry>) -> Result<()> {
         c.winners += 1;
     }
     c.scored_entries += 1;
+    if c.scored_entries == c.locked_entries {
+        if math::no_winner(c.perfect_only, c.max_score, c.n_questions, c.results_void) {
+            c.cancelled = true;
+            c.no_winner = true;
+            c.fee = 0;
+            c.creator_fee = 0;
+            c.fees_collected = true;
+            c.sponsor_refunded = c.sponsor_total == 0;
+        }
+        emit!(ContestScored { contest: key, max_score: c.max_score, winners: c.winners, no_winner: c.no_winner });
+    }
     Ok(())
 }
 
@@ -488,10 +512,9 @@ pub fn handle_claim_member(ctx: Context<ClaimMember>) -> Result<()> {
 
     let contest_key = ctx.accounts.contest.key();
     let entry_key = ctx.accounts.entry.key();
-    let locked = ctx.accounts.entry.locked;
     ctx.accounts.entry.claimed_mask |= 1 << i;
     let c = &mut ctx.accounts.contest;
-    if locked {
+    if funded {
         c.members_claimed += 1;
     }
     c.paid_out = c.paid_out.checked_add(gross).ok_or(SledgeError::Overflow)?;
@@ -543,6 +566,8 @@ pub struct SettleContestFunds<'info> {
 pub fn handle_collect_contest_fees(ctx: Context<SettleContestFunds>) -> Result<()> {
     let c = &ctx.accounts.contest;
     require!(c.status == Status::Final, SledgeError::WrongState);
+    // Fees wait for scoring: a perfect-only contest may still turn into a refund.
+    require!(c.cancelled || c.scored_entries == c.locked_entries, SledgeError::ScoringIncomplete);
     let nonce = c.nonce.to_le_bytes();
     let seeds: &[&[u8]] = &[CONTEST_SEED, c.creator.as_ref(), &nonce, &[c.bump]];
     let authority = ctx.accounts.contest.to_account_info();
@@ -562,7 +587,7 @@ pub fn handle_collect_contest_fees(ctx: Context<SettleContestFunds>) -> Result<(
 }
 
 /// Permissionless. Sends the rounding remainder to the treasury after every
-/// locked member is paid, fees/sponsor are settled, or the claim window ends.
+/// funded member has claimed and fees/sponsor are settled, or the claim window ends.
 pub fn handle_sweep_contest(ctx: Context<SettleContestFunds>) -> Result<()> {
     let now = Clock::get()?.unix_timestamp;
     let c = &ctx.accounts.contest;

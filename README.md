@@ -17,7 +17,9 @@ Sledge is a Solana program for prediction pools and team competitions run by cri
 | **Live micro-pools** | The same pool type with minute-long windows ("10+ runs this over?"). A keeper creates them during a match and proposes outcomes from live data. |
 | **Resolution** | The resolver proposes; any participant can object within the window; disputes go to the arbiter. If the resolver goes silent, anyone can void the pool after `resolve_by` and everyone is refunded. |
 | **Refunds** | Void, one-sided, or minimum-not-met pools refund every stake in full, with no fee. |
-| **Team competitions** | 2–8 shared questions; teams of up to five each fund their own share, and funding counts as consent to the team's answers. An entry locks only when every member has paid before close. Winner takes all, ties split equally, and each team's prize splits by the contributions frozen at lock. Sponsors can prefund prizes; sponsor money is never charged a fee and comes back if the contest is cancelled. |
+| **Parlays and team competitions** | One contest account with 2–32 Yes/No legs. Tickets (entries) carry a pick for every leg as a 32-bit mask. A ticket can be shared by up to five people who each fund their own share; funding counts as consent to the picks, and a ticket locks only when every owner has paid before close. Each ticket's prize splits by the shares frozen at lock. Sponsors can prefund prizes; sponsor money is never charged a fee and comes back on any refund. |
+| **Two payout modes** | **Parlay (`perfect_only`)**: only tickets correct on every non-void leg win and split the pot. If none is, every stake and the sponsor money are refunded with no fee. **Closest wins**: the best score wins, ties split equally. |
+| **Legs off-chain, committed on-chain** | Leg text lives in the app. The contest stores `legs_hash`, a SHA-256 of the canonical leg list, so legs can't change after anyone stakes; the app recomputes it. A 32-leg `create_contest` is 609 bytes, well under the 1,232-byte transaction limit. |
 | **Gasless** | Every instruction separates the `payer` (our relayer) from the user signer, so users never need SOL. Position rent goes back to whoever paid it when the position is claimed. |
 | **Permissionless cranks** | `finalize`, `claim`, `score_entry`, `claim_member`, `collect_fees` and `sweep` can be called by anyone, and payouts always go to the owner's token account. The keeper pays winners automatically. |
 | **Rounding** | Every payout rounds down. The remainder (always smaller than the number of recipients, in micro-units) is swept to a disclosed treasury account. |
@@ -52,14 +54,15 @@ Competitions      create_contest · sponsor_contest · create_entry · fund_entr
 
 ```sh
 anchor build
-cargo test -p sledge        # 20 tests
+cargo test -p sledge        # 27 tests
 ```
 
 | Suite | What it proves |
 |---|---|
 | `tests/fixtures.rs` | `src/math.rs` reproduces **every** pool (P01–P10), estimate (E01–E04) and winner-takes-all competition (C01–C08, C10) golden vector from our independent exact-arithmetic reference. It also runs a 3,000-case sweep showing rounding stays below the recipient count and no winner gets back less than stake. |
 | `tests/pools.rs` | The full lifecycle in LiteSVM against the compiled program: the Pavilion example pays exactly 50 / 30 / 20 and the vault ends at zero. Also covers the fee split, rounding swept to the treasury, refunds, dispute to arbiter, silent-resolver void, aggregated positions, live micro-pools and the guards (late stake, wrong resolver, early finalize, late objection, double claim). |
-| `tests/contests.rs` | Weekend XI (teams split 120 / 80 inside the winning team), a sponsored free contest with a tie, cancellation refunding entries and the sponsor, a three-way tie with one micro-unit of rounding, unfunded entries excluded and refunded, and entry guards. |
+| `tests/contests.rs` | Closest-wins mode. Weekend XI (teams split 120 / 80 inside the winning team), a sponsored free contest with a tie, cancellation refunding entries and the sponsor, a three-way tie with one micro-unit of rounding, unfunded entries excluded and refunded, and entry guards. |
+| `tests/parlays.rs` | Parlay mode. Two perfect tickets split the pot after a 10% fee, with a shared ticket splitting 60 / 40. A void leg doesn't count, and the arbiter corrects a disputed result. Nobody perfect means a full refund with the sponsor returned, no fee, and fees blocked until every ticket is scored. Closest-wins pays the best ticket. A 32-leg contest fits in one transaction and settles. Sweep waits for refunds owed to tickets that never locked. Leg-count and hash guards. |
 
 ## Built during the hackathon, and prior work
 

@@ -125,8 +125,8 @@ fn estimates_match_c0_reference() {
     }
 }
 
-fn mask(list: &[Value], want: &str) -> u8 {
-    list.iter().enumerate().fold(0u8, |m, (i, v)| if v == want { m | (1 << i) } else { m })
+fn mask(list: &[Value], want: &str) -> u32 {
+    list.iter().enumerate().fold(0u32, |m, (i, v)| if v == want { m | (1 << i) } else { m })
 }
 
 #[test]

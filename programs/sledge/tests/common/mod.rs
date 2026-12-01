@@ -353,13 +353,16 @@ impl Env {
         CreateContestArgs {
             nonce,
             title: "Weekend XI".to_string(),
-            questions: vec!["India win?".into(), "Kohli 50+?".into(), "Over 300 total?".into()],
+            // Off-chain legs: "India win?", "Kohli 50+?", "Over 300 total?".
+            legs_hash: [0xAB; 32],
+            n_questions: 3,
             group_id: [9u8; 16],
             entry_fee,
             fee_bps: 0,
             creator_share_bps: 0,
             min_entries,
             max_team: 5,
+            perfect_only: false,
             close_at: self.now() + 3600,
             objection_secs: 600,
             resolve_window_secs: 86_400,
@@ -410,7 +413,7 @@ impl Env {
         contest: &Pubkey,
         leader: &Keypair,
         label: &str,
-        answers_yes: u8,
+        answers_yes: u32,
         members: Vec<Pubkey>,
         shares: Vec<u64>,
     ) -> Result<Pubkey, String> {
@@ -449,13 +452,55 @@ impl Env {
         self.send(&[i], &[member])
     }
 
-    pub fn propose_results(&mut self, contest: &Pubkey, resolver: &Keypair, yes: u8, void: u8) -> Result<(), String> {
+    pub fn propose_results(&mut self, contest: &Pubkey, resolver: &Keypair, yes: u32, void: u32) -> Result<(), String> {
         let i = Instruction::new_with_bytes(
             sledge::id(),
             &ix::ProposeResults { yes, void }.data(),
             acc::ProposeResults { resolver: resolver.pubkey(), contest: *contest }.to_account_metas(None),
         );
         self.send(&[i], &[resolver])
+    }
+
+    pub fn object_results(&mut self, contest: &Pubkey, entry: &Pubkey, objector: &Keypair) -> Result<(), String> {
+        let i = Instruction::new_with_bytes(
+            sledge::id(),
+            &ix::ObjectResults {}.data(),
+            acc::ObjectToResults { objector: objector.pubkey(), contest: *contest, entry: *entry }.to_account_metas(None),
+        );
+        self.send(&[i], &[objector])
+    }
+
+    pub fn arbitrate_contest(&mut self, contest: &Pubkey, yes: u32, void: u32) -> Result<(), String> {
+        let arbiter = self.arbiter.insecure_clone();
+        let i = Instruction::new_with_bytes(
+            sledge::id(),
+            &ix::ArbitrateContest { yes, void }.data(),
+            acc::ArbitrateContest { arbiter: arbiter.pubkey(), config: self.config, contest: *contest }.to_account_metas(None),
+        );
+        self.send(&[i], &[&arbiter])
+    }
+
+    /// Wire size of the gasless create_contest transaction (relayer pays, creator signs).
+    pub fn create_contest_tx_size(&self, creator: &Keypair, args: CreateContestArgs) -> usize {
+        let contest = Self::contest_pda(&creator.pubkey(), args.nonce);
+        let i = Instruction::new_with_bytes(
+            sledge::id(),
+            &ix::CreateContest { args }.data(),
+            acc::CreateContest {
+                payer: self.relayer.pubkey(),
+                creator: creator.pubkey(),
+                config: self.config,
+                contest,
+                vault: Self::vault_pda(&contest),
+                mint: self.mint,
+                token_program: spl_token::ID,
+                system_program: system_id(),
+            }
+            .to_account_metas(None),
+        );
+        let msg = Message::new_with_blockhash(&[i], Some(&self.relayer.pubkey()), &self.svm.latest_blockhash());
+        let signatures = msg.header.num_required_signatures as usize;
+        1 + 64 * signatures + VersionedMessage::Legacy(msg).serialize().len()
     }
 
     pub fn finalize_contest(&mut self, contest: &Pubkey) -> Result<(), String> {
