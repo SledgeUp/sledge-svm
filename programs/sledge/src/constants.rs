@@ -18,8 +18,6 @@ pub const MAX_QUESTION_LEN: usize = 160;
 /// Longest contest title or team label stored on-chain (bytes).
 pub const MAX_TITLE_LEN: usize = 64;
 pub const MAX_LABEL_LEN: usize = 32;
-/// Longest single contest question (bytes).
-pub const MAX_CONTEST_QUESTION_LEN: usize = 96;
 
 /// Fee cap: 10% of the losing side (pools) or of entry fees (contests).
 pub const MAX_FEE_BPS: u16 = 1_000;
@@ -34,6 +32,5 @@ pub const CLAIM_WINDOW_SECS: i64 = 30 * 24 * 3600;
 
 /// Competitions: question count and team size.
 pub const MIN_QUESTIONS: u8 = 2;
-pub const MAX_QUESTIONS: u8 = 8;
-pub const MAX_QUESTIONS_USIZE: usize = 8;
+pub const MAX_QUESTIONS: u8 = 32;
 pub const MAX_TEAM: usize = 5;

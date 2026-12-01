@@ -176,8 +176,9 @@ pub struct Contest {
     pub nonce: u64,
     #[max_len(MAX_TITLE_LEN)]
     pub title: String,
-    #[max_len(MAX_QUESTIONS_USIZE, MAX_CONTEST_QUESTION_LEN)]
-    pub questions: Vec<String>,
+    /// SHA-256 of the canonical leg list (text lives off-chain). Commits the
+    /// legs so they cannot change after anyone stakes.
+    pub legs_hash: [u8; 32],
     pub n_questions: u8,
     pub group_id: [u8; 16],
     pub entry_fee: u64,
@@ -186,17 +187,22 @@ pub struct Contest {
     pub creator_share_bps: u16,
     pub min_entries: u16,
     pub max_team: u8,
+    /// Parlay rule: only entries correct on every non-void leg win; if none
+    /// is, every stake is refunded. Otherwise the best score wins.
+    pub perfect_only: bool,
     pub created_at: i64,
     pub close_at: i64,
     pub objection_secs: u32,
     pub resolve_by: i64,
     pub status: Status,
-    pub proposed_yes: u8,
-    pub proposed_void: u8,
+    pub proposed_yes: u32,
+    pub proposed_void: u32,
     pub proposed_at: i64,
-    pub results_yes: u8,
-    pub results_void: u8,
+    pub results_yes: u32,
+    pub results_void: u32,
     pub cancelled: bool,
+    /// Set with `cancelled` when a perfect-only contest has no perfect entry.
+    pub no_winner: bool,
     pub finalized_at: i64,
     pub entries_created: u32,
     pub locked_entries: u32,
@@ -232,7 +238,7 @@ pub struct Entry {
     pub leader: Pubkey,
     #[max_len(MAX_LABEL_LEN)]
     pub label: String,
-    pub answers_yes: u8,
+    pub answers_yes: u32,
     pub n_members: u8,
     pub members: [Pubkey; MAX_TEAM],
     pub shares: [u64; MAX_TEAM],

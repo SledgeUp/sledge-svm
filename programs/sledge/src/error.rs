@@ -58,7 +58,7 @@ pub enum SledgeError {
     WrongTreasury,
     #[msg("Arithmetic overflow")]
     Overflow,
-    #[msg("Contest needs 2 to 8 questions")]
+    #[msg("Contest needs 2 to 32 legs")]
     BadQuestionCount,
     #[msg("Team must have 1 to 5 distinct members")]
     BadTeam,
@@ -78,4 +78,6 @@ pub enum SledgeError {
     NotLocked,
     #[msg("Only the creator can sponsor")]
     NotSponsor,
+    #[msg("Legs hash must be set")]
+    BadLegsHash,
 }

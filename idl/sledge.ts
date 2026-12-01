@@ -162,11 +162,11 @@ export type Sledge = {
       "args": [
         {
           "name": "yes",
-          "type": "u8"
+          "type": "u32"
         },
         {
           "name": "void",
-          "type": "u8"
+          "type": "u32"
         }
       ]
     },
@@ -1191,7 +1191,7 @@ export type Sledge = {
         },
         {
           "name": "answersYes",
-          "type": "u8"
+          "type": "u32"
         },
         {
           "name": "members",
@@ -1841,11 +1841,11 @@ export type Sledge = {
       "args": [
         {
           "name": "yes",
-          "type": "u8"
+          "type": "u32"
         },
         {
           "name": "void",
-          "type": "u8"
+          "type": "u32"
         }
       ]
     },
@@ -2703,6 +2703,19 @@ export type Sledge = {
       ]
     },
     {
+      "name": "contestScored",
+      "discriminator": [
+        23,
+        96,
+        152,
+        227,
+        143,
+        112,
+        137,
+        234
+      ]
+    },
+    {
       "name": "entryLocked",
       "discriminator": [
         146,
@@ -2951,7 +2964,7 @@ export type Sledge = {
     {
       "code": 6028,
       "name": "badQuestionCount",
-      "msg": "Contest needs 2 to 8 questions"
+      "msg": "Contest needs 2 to 32 legs"
     },
     {
       "code": 6029,
@@ -2997,6 +3010,11 @@ export type Sledge = {
       "code": 6037,
       "name": "notSponsor",
       "msg": "Only the creator can sponsor"
+    },
+    {
+      "code": 6038,
+      "name": "badLegsHash",
+      "msg": "Legs hash must be set"
     }
   ],
   "types": [
@@ -3100,9 +3118,16 @@ export type Sledge = {
             "type": "string"
           },
           {
-            "name": "questions",
+            "name": "legsHash",
+            "docs": [
+              "SHA-256 of the canonical leg list (text lives off-chain). Commits the",
+              "legs so they cannot change after anyone stakes."
+            ],
             "type": {
-              "vec": "string"
+              "array": [
+                "u8",
+                32
+              ]
             }
           },
           {
@@ -3143,6 +3168,14 @@ export type Sledge = {
             "type": "u8"
           },
           {
+            "name": "perfectOnly",
+            "docs": [
+              "Parlay rule: only entries correct on every non-void leg win; if none",
+              "is, every stake is refunded. Otherwise the best score wins."
+            ],
+            "type": "bool"
+          },
+          {
             "name": "createdAt",
             "type": "i64"
           },
@@ -3168,11 +3201,11 @@ export type Sledge = {
           },
           {
             "name": "proposedYes",
-            "type": "u8"
+            "type": "u32"
           },
           {
             "name": "proposedVoid",
-            "type": "u8"
+            "type": "u32"
           },
           {
             "name": "proposedAt",
@@ -3180,14 +3213,21 @@ export type Sledge = {
           },
           {
             "name": "resultsYes",
-            "type": "u8"
+            "type": "u32"
           },
           {
             "name": "resultsVoid",
-            "type": "u8"
+            "type": "u32"
           },
           {
             "name": "cancelled",
+            "type": "bool"
+          },
+          {
+            "name": "noWinner",
+            "docs": [
+              "Set with `cancelled` when a perfect-only contest has no perfect entry."
+            ],
             "type": "bool"
           },
           {
@@ -3281,6 +3321,14 @@ export type Sledge = {
           {
             "name": "closeAt",
             "type": "i64"
+          },
+          {
+            "name": "nQuestions",
+            "type": "u8"
+          },
+          {
+            "name": "perfectOnly",
+            "type": "bool"
           }
         ]
       }
@@ -3296,14 +3344,42 @@ export type Sledge = {
           },
           {
             "name": "resultsYes",
-            "type": "u8"
+            "type": "u32"
           },
           {
             "name": "resultsVoid",
-            "type": "u8"
+            "type": "u32"
           },
           {
             "name": "cancelled",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "contestScored",
+      "docs": [
+        "Emitted when the last locked entry is scored. `no_winner` means a",
+        "perfect-only contest had no perfect entry and refunds everyone."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "contest",
+            "type": "pubkey"
+          },
+          {
+            "name": "maxScore",
+            "type": "u8"
+          },
+          {
+            "name": "winners",
+            "type": "u32"
+          },
+          {
+            "name": "noWinner",
             "type": "bool"
           }
         ]
@@ -3323,10 +3399,20 @@ export type Sledge = {
             "type": "string"
           },
           {
-            "name": "questions",
+            "name": "legsHash",
+            "docs": [
+              "SHA-256 of the canonical leg list; the text is stored off-chain."
+            ],
             "type": {
-              "vec": "string"
+              "array": [
+                "u8",
+                32
+              ]
             }
+          },
+          {
+            "name": "nQuestions",
+            "type": "u8"
           },
           {
             "name": "groupId",
@@ -3356,6 +3442,13 @@ export type Sledge = {
           {
             "name": "maxTeam",
             "type": "u8"
+          },
+          {
+            "name": "perfectOnly",
+            "docs": [
+              "Parlay rule: pay only entries correct on every non-void leg, refund if none."
+            ],
+            "type": "bool"
           },
           {
             "name": "closeAt",
@@ -3473,7 +3566,7 @@ export type Sledge = {
           },
           {
             "name": "answersYes",
-            "type": "u8"
+            "type": "u32"
           },
           {
             "name": "nMembers",

@@ -156,11 +156,11 @@
       "args": [
         {
           "name": "yes",
-          "type": "u8"
+          "type": "u32"
         },
         {
           "name": "void",
-          "type": "u8"
+          "type": "u32"
         }
       ]
     },
@@ -1185,7 +1185,7 @@
         },
         {
           "name": "answers_yes",
-          "type": "u8"
+          "type": "u32"
         },
         {
           "name": "members",
@@ -1835,11 +1835,11 @@
       "args": [
         {
           "name": "yes",
-          "type": "u8"
+          "type": "u32"
         },
         {
           "name": "void",
-          "type": "u8"
+          "type": "u32"
         }
       ]
     },
@@ -2697,6 +2697,19 @@
       ]
     },
     {
+      "name": "ContestScored",
+      "discriminator": [
+        23,
+        96,
+        152,
+        227,
+        143,
+        112,
+        137,
+        234
+      ]
+    },
+    {
       "name": "EntryLocked",
       "discriminator": [
         146,
@@ -2945,7 +2958,7 @@
     {
       "code": 6028,
       "name": "BadQuestionCount",
-      "msg": "Contest needs 2 to 8 questions"
+      "msg": "Contest needs 2 to 32 legs"
     },
     {
       "code": 6029,
@@ -2991,6 +3004,11 @@
       "code": 6037,
       "name": "NotSponsor",
       "msg": "Only the creator can sponsor"
+    },
+    {
+      "code": 6038,
+      "name": "BadLegsHash",
+      "msg": "Legs hash must be set"
     }
   ],
   "types": [
@@ -3094,9 +3112,16 @@
             "type": "string"
           },
           {
-            "name": "questions",
+            "name": "legs_hash",
+            "docs": [
+              "SHA-256 of the canonical leg list (text lives off-chain). Commits the",
+              "legs so they cannot change after anyone stakes."
+            ],
             "type": {
-              "vec": "string"
+              "array": [
+                "u8",
+                32
+              ]
             }
           },
           {
@@ -3137,6 +3162,14 @@
             "type": "u8"
           },
           {
+            "name": "perfect_only",
+            "docs": [
+              "Parlay rule: only entries correct on every non-void leg win; if none",
+              "is, every stake is refunded. Otherwise the best score wins."
+            ],
+            "type": "bool"
+          },
+          {
             "name": "created_at",
             "type": "i64"
           },
@@ -3162,11 +3195,11 @@
           },
           {
             "name": "proposed_yes",
-            "type": "u8"
+            "type": "u32"
           },
           {
             "name": "proposed_void",
-            "type": "u8"
+            "type": "u32"
           },
           {
             "name": "proposed_at",
@@ -3174,14 +3207,21 @@
           },
           {
             "name": "results_yes",
-            "type": "u8"
+            "type": "u32"
           },
           {
             "name": "results_void",
-            "type": "u8"
+            "type": "u32"
           },
           {
             "name": "cancelled",
+            "type": "bool"
+          },
+          {
+            "name": "no_winner",
+            "docs": [
+              "Set with `cancelled` when a perfect-only contest has no perfect entry."
+            ],
             "type": "bool"
           },
           {
@@ -3275,6 +3315,14 @@
           {
             "name": "close_at",
             "type": "i64"
+          },
+          {
+            "name": "n_questions",
+            "type": "u8"
+          },
+          {
+            "name": "perfect_only",
+            "type": "bool"
           }
         ]
       }
@@ -3290,14 +3338,42 @@
           },
           {
             "name": "results_yes",
-            "type": "u8"
+            "type": "u32"
           },
           {
             "name": "results_void",
-            "type": "u8"
+            "type": "u32"
           },
           {
             "name": "cancelled",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ContestScored",
+      "docs": [
+        "Emitted when the last locked entry is scored. `no_winner` means a",
+        "perfect-only contest had no perfect entry and refunds everyone."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "contest",
+            "type": "pubkey"
+          },
+          {
+            "name": "max_score",
+            "type": "u8"
+          },
+          {
+            "name": "winners",
+            "type": "u32"
+          },
+          {
+            "name": "no_winner",
             "type": "bool"
           }
         ]
@@ -3317,10 +3393,20 @@
             "type": "string"
           },
           {
-            "name": "questions",
+            "name": "legs_hash",
+            "docs": [
+              "SHA-256 of the canonical leg list; the text is stored off-chain."
+            ],
             "type": {
-              "vec": "string"
+              "array": [
+                "u8",
+                32
+              ]
             }
+          },
+          {
+            "name": "n_questions",
+            "type": "u8"
           },
           {
             "name": "group_id",
@@ -3350,6 +3436,13 @@
           {
             "name": "max_team",
             "type": "u8"
+          },
+          {
+            "name": "perfect_only",
+            "docs": [
+              "Parlay rule: pay only entries correct on every non-void leg, refund if none."
+            ],
+            "type": "bool"
           },
           {
             "name": "close_at",
@@ -3467,7 +3560,7 @@
           },
           {
             "name": "answers_yes",
-            "type": "u8"
+            "type": "u32"
           },
           {
             "name": "n_members",

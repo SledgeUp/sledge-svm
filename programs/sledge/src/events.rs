@@ -64,6 +64,8 @@ pub struct ContestCreated {
     pub creator: Pubkey,
     pub entry_fee: u64,
     pub close_at: i64,
+    pub n_questions: u8,
+    pub perfect_only: bool,
 }
 
 #[event]
@@ -76,9 +78,19 @@ pub struct EntryLocked {
 #[event]
 pub struct ContestFinalized {
     pub contest: Pubkey,
-    pub results_yes: u8,
-    pub results_void: u8,
+    pub results_yes: u32,
+    pub results_void: u32,
     pub cancelled: bool,
+}
+
+/// Emitted when the last locked entry is scored. `no_winner` means a
+/// perfect-only contest had no perfect entry and refunds everyone.
+#[event]
+pub struct ContestScored {
+    pub contest: Pubkey,
+    pub max_score: u8,
+    pub winners: u32,
+    pub no_winner: bool,
 }
 
 #[event]
