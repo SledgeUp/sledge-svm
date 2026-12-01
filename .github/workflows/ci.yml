@@ -1,0 +1,36 @@
+name: Sledge program checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      # Agave (Solana) CLI release that provides cargo-build-sbf; matches local development.
+      AGAVE_VERSION: v4.4.2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            ~/.cache/solana
+            ~/.local/share/solana/install
+            target
+          key: sbf-${{ runner.os }}-${{ env.AGAVE_VERSION }}-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
+          restore-keys: sbf-${{ runner.os }}-${{ env.AGAVE_VERSION }}-
+      - name: Install the Agave CLI
+        run: |
+          if [ ! -x "$HOME/.local/share/solana/install/active_release/bin/cargo-build-sbf" ]; then
+            sh -c "$(curl -sSfL https://release.anza.xyz/${AGAVE_VERSION}/install)"
+          fi
+          echo "$HOME/.local/share/solana/install/active_release/bin" >> "$GITHUB_PATH"
+      - name: Rust toolchain (rust-toolchain.toml)
+        run: rustup show active-toolchain || rustup toolchain install
+      - name: Build the program for Solana (SBF)
+        run: cargo build-sbf --manifest-path programs/sledge/Cargo.toml
+      - name: Tests (LiteSVM against the built program)
+        run: cargo test -p sledge
